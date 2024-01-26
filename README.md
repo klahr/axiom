@@ -7,7 +7,7 @@
 - [Contributing](#contributing)
 
 ## Description
-Axiom is a programming language in very early development.
+Axiom is a stack based programming language in very early development.
 
 ## Introduction
 #### Keywords
@@ -56,34 +56,59 @@ Add two numbers and write to `stdout`.
 ```
 // #1
 fn main {
-	push 1;
-	push 2;
-	add;
-	write;
+	push 1
+	push 2
+	add
+	write
 }
 
 // #2
 fn main {
-	eval 1 2 +;
-	write;
+	eval 1 2 +
+	write
 }
 
 // #3
 fn add_two {
-	add;
+	add
 }
 
 // #3.1
 fn main {
-	push [1, 2];
-	add_two [];
-	write;
+	push [1, 2]
+	add_two []
+	write
 }
 
 // #3.2
 fn main {
-	add_two [1, 2];
-	write;
+	add_two [1, 2]
+	write
+}
+```
+
+#### Sum element 0 and 2 of the stack
+```
+fn main {
+	push [1, 2, 3]
+	push top+2
+	mul
+	write
+}
+```
+
+#### Modules
+```
+// std/constants.ax
+const pi = 3.14;
+
+// main.ax
+use std;
+
+fn main {
+	push 2[std.pi]
+	mul
+	write
 }
 ```
 
