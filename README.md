@@ -323,6 +323,15 @@ fn main {
 }
 ```
 
+#### pow
+Calculates the power of `top[0]^top[1]`.
+```
+fn main {
+	push (4, 3) // (4, 3)
+	pow         // (64)
+}
+```
+
 #### pub
 This is used to declare a function or constant as public within a module. When marked as public, it becomes accessible to other modules.
 ```
@@ -375,30 +384,21 @@ fn main {
 }
 ```
 
-#### mul
-Subtracts the two elements currently at the top of the stack and stores the result at the top.
-```
-fn main {
-	push (8, 5) // (8, 5)
-	sub         // (3)
-}
-```
-
-#### pow
-Calculates the power of `top[0]^top[1]`.
-```
-fn main {
-	push (4, 3) // (4, 3)
-	pow         // (64)
-}
-```
-
 #### sqrt
 Square root of the topmost element.
 ```
 fn main {
 	push (9) // (9)
 	sqrt     // (3)
+}
+```
+
+#### sub
+Subtracts the two elements currently at the top of the stack and stores the result at the top.
+```
+fn main {
+	push (8, 5) // (8, 5)
+	sub         // (3)
 }
 ```
 
