@@ -107,70 +107,35 @@ $ ./seven
 ```
 
 ### Conditionals
-Todo
+```
+fn main {
+	push (1)     // (1)
+	if top[0] == 1 {
+		push (2) // (1, 2)
+	} else {
+		push (3) // (1, 3)
+	}
+}
+```
 
 ### Loops
 Todo
 
-### Keywords
-The initial stack consists of the values (1, 2, 3, 4), with 4 being the top element. If applicable, the result after the operation of a keyword will be displayed.
-```
-add:   (1, 2, 7)
-asm:   inline assembly
-const
-cos:   (1, 2, 3, -0.65...)
-depth: 4
-div:   (1, 2, 3, 0.777...)
-else
-eval
-fn:    function
-if
-inv:   (1, 2, 3, 0.25)
-ln
-log:   (1, 2, 3, 0.6)
-mul:   (1, 2, 12)
-pop:   (1, 2, 3)
-pub
-push:  (1, 2, 3, 4, 4)
-read:  Read from stdin
-rot:   (1, 3, 4, 2)
-rot2
-sin:   (1, 2, 3, -0.76...)
-sqrt:  (1, 2, 3, 2)
-sub:   (1, 2, -1)
-swap:  (1, 2, 4, 3)
-top:   top[0] == 4
-use
-write: Write top[0] to /dev/stdout
-```
-
-### Operators
-```
-+
--
-/
-*
-{}
-[]
-::
-==
-```
-
 ### Simple examples
-Add two numbers and write to `stdout`. The contents of the stack are displayed within parentheses.
+Perform the addition of two numbers and output the result to the standard output (`stdout`). The contents of the stack are presented within parentheses. Each `main` function executes the same addition operation but employs distinct approaches.
 ```
 // #1
 fn main {
 	push (1) // (1)
 	push (2) // (1, 2)
 	add      // (3)
-	write
+	write    // ()
 }
 
 // #2
 fn main {
-	eval 1 2 +
-	write // (3)
+	eval 1 2 + // (3)
+	write      // ()
 }
 
 // #3
@@ -181,14 +146,14 @@ fn add_two {
 // #3.1
 fn main {
 	push (1, 2) // (1, 2)
-	add_two ()  // (3)
-	write
+	add_two     // (3)
+	write       // ()
 }
 
 // #3.2
 fn main {
 	add_two (1, 2) // (3)
-	write
+	write          // ()
 }
 ```
 
@@ -198,7 +163,7 @@ fn main {
 	push (1, 2, 3) // (1, 2, 3)
 	rot            // (2, 3, 1)
 	mul            // (2, 3)
-	write
+	write          // (2)
 }
 ```
 
@@ -221,14 +186,255 @@ fn get_length {
 }
 
 fn main {
-	get_length (1, 2, 3, 4)  // (2.83)
-	if depth == 0 {
+	get_length (1, 2, 3, 4) // (2.83)
+	if depth != 1 {
 		os::exit (1)
 	}
-	while depth > 0 {
-		write
+}
+```
+
+### Keywords
+The initial stack consists of the values (1, 2, 3, 4), with 4 being the top element. If applicable, the result after the operation of a keyword will be displayed.
+
+#### add
+Sum the two elements currently at the top of the stack and store the result at the top.
+```
+fn main {
+	push (1, 2) // (1, 2)
+	add         // (3)
+}
+```
+
+#### asm
+Inline assembly code.
+```
+fn main {
+	asm {
+		movsd xmm0, qword 1.0
 	}
 }
+```
+
+#### const
+The `const` keyword is employed for declaring constants.
+```
+const foo = 2
+
+fn main {
+	push (foo) // (2)
+}
+```
+
+#### depth
+Retrieves the depth of the stack.
+```
+fn main {
+	push (1, 1, 1) // (1, 1, 1)
+	push (depth)   // (1, 1, 1, 3)
+}
+```
+
+#### div
+Divides the two elements currently at the top of the stack and stores the result at the top.
+```
+fn main {
+	push (8, 4) // (8, 4)
+	div         // (2)
+}
+```
+
+#### eval
+Todo.
+
+#### fn
+Function declaration.
+```
+fn main {}
+```
+
+#### if, else
+Conditional.
+```
+fn main() {
+	push (1, 2)
+	if top[0] == 2 {
+		// Do something.
+	} else {
+		// Do something else.
+	}
+}
+```
+
+#### inv
+Inverse the top value.
+```
+fn main {
+	push (4) // (4)
+	inv      // (0.25)
+}
+```
+
+#### mul
+Multiplies the two elements currently at the top of the stack and stores the result at the top.
+```
+fn main {
+	push (8, 4) // (8, 4)
+	mul         // (32)
+}
+```
+
+#### pop
+Removes the element at the top of the stack.
+```
+fn main {
+	push (1, 2) // (1, 2)
+	pop         // (1)
+	pop         // ()
+}
+```
+
+#### pub
+This is used to declare a function or constant as public within a module. When marked as public, it becomes accessible to other modules.
+```
+// hello/constants.ax
+pub const pi = 3.14
+```
+```
+// main.ax
+use hello
+
+fn main {
+	push (hello::pi) // (3.14)
+}
+```
+
+#### push
+Appends one or more values to the stack.
+```
+fn main {
+	push (1)    // (1)
+	push (2, 3) // (1, 2, 3)
+}
+```
+
+#### read
+Read a value from standard input (`stdin`).
+```
+$ echo "100 200" | ./hello
+```
+```
+fn main {
+	read // (100, 200)
+}
+```
+
+#### rot
+Rotates the three elements currently at the top of the stack.
+```
+fn main {
+	push (1, 2, 3, 4) // (1, 2, 3, 4)
+	rot               // (1, 3, 4, 2)
+}
+```
+#### rot2
+Rotates the six elements currently at the top of the stack.
+```
+fn main {
+	push (1, 2, 3, 4, 5, 6, 7) // (1, 2, 3, 4, 5, 6, 7)
+	rot2                       // (1, 3, 4, 5, 6, 7, 2)
+}
+```
+
+#### mul
+Subtracts the two elements currently at the top of the stack and stores the result at the top.
+```
+fn main {
+	push (8, 5) // (8, 5)
+	sub         // (3)
+}
+```
+
+#### swap
+Exchange the positions of the two elements currently at the top of the stack.
+```
+fn main {
+	push (1, 2, 3) // (1, 2, 3)
+	swap           // (1, 3, 2)
+}
+```
+
+#### top
+A reference to the top of the stack.
+```
+fn main {
+	push (1, 2, 3) // (1, 2, 3)
+	push (top[0])  // (1, 2, 3, 3)
+	push (top[2])  // (1, 2, 3, 3, 2)
+}
+```
+
+#### use
+Use this to import a module.
+```
+use std
+
+fn main {
+	push (std::pi)
+}
+```
+
+#### write
+Writes the topmost element of the stack to standard output (`stdout`) and pops the stack.
+```
+fn main {
+	push (3) // (3)
+	write    // ()
+}
+```
+
+### Operators
+```
++
+-
+/
+*
+{}
+[]
+::
+==
+```
+
+### Standard Library
+Axiom includes a standard library containing useful functions and constants.
+
+
+#### fn std::ln
+The natural logarithm.
+```
+use std
+
+fn main {
+	push (1) // (1)
+	std::ln  // (0)
+}
+```
+
+#### fn std::log
+The base-10 logarithm.
+```
+use std
+
+fn main {
+	push (100) // (100)
+	std::log   // (2)
+}
+```
+
+#### constants
+```
+std::e
+std::pi
+std::tau
 ```
 
 ## Maintainers
