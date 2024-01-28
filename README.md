@@ -65,7 +65,8 @@ fn duplicate_top {
 }
 
 fn main {
-	duplicate_top ()
+	push (1)         // (1)
+	duplicate_top () // (1, 1)
 }
 ```
 This code initiates a function call that takes the top value from the stack and pushes it.
@@ -74,7 +75,7 @@ This code initiates a function call that takes the top value from the stack and 
 Comments in the code are denoted by `//`. It's important to note that multi-line comments are not supported.
 ```
 fn main {
-	push (1, 2, 3) // Pushes 1, and 3 onto the stack.
+	push (1, 2, 3) // Pushes 1, 2 and 3 onto the stack.
 }
 ```
 
@@ -105,7 +106,7 @@ $ ./seven
 7
 ```
 
-### Condiationals
+### Conditionals
 Todo
 
 ### Loops
@@ -191,7 +192,7 @@ fn main {
 }
 ```
 
-#### Sum element 0 and 2 of the stack
+#### Multiply element 0 and 2 of the stack
 ```
 fn main {
 	push (1, 2, 3) // (1, 2, 3)
@@ -201,7 +202,7 @@ fn main {
 }
 ```
 
-#### Get length of vector
+#### Get length of 2D vector
 ```
 use os
 
