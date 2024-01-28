@@ -119,7 +119,14 @@ fn main {
 ```
 
 ### Loops
-Todo
+This section is pretty much a placeholder.
+```
+fn main {
+	for i = range 0..9 {
+		push (i)
+	} // (0, 1, 2, 3, 4, 5, 6, 7, 8, 9)
+}
+```
 
 ### Simple examples
 Perform the addition of two numbers and output the result to the standard output (`stdout`). The contents of the stack are presented within parentheses. Each `main` function executes the same addition operation but employs distinct approaches.
@@ -215,6 +222,24 @@ fn main {
 }
 ```
 
+#### chs
+Change sign of the topmost element.
+```
+fn main {
+	push (1, 2) // (1, 2)
+	chs         // (1, -2)
+}
+```
+
+#### clear
+Clears the stack
+```
+fn main {
+	push (1, 2, 3) // (1, 2, 3)
+	clear          // ()
+}
+```
+
 #### const
 The `const` keyword is employed for declaring constants.
 ```
@@ -244,7 +269,12 @@ fn main {
 ```
 
 #### eval
-Todo.
+This is used to evaluate one-line expressions.
+```
+fn main {
+	eval 2 3 5 + + // (10)
+}
+```
 
 #### fn
 Function declaration.
@@ -354,6 +384,24 @@ fn main {
 }
 ```
 
+#### pow
+Calculates the power of `top[0]^top[1]`.
+```
+fn main {
+	push (4, 3) // (4, 3)
+	pow         // (64)
+}
+```
+
+#### sqrt
+Square root of the topmost element.
+```
+fn main {
+	push (9) // (9)
+	sqrt     // (3)
+}
+```
+
 #### swap
 Exchange the positions of the two elements currently at the top of the stack.
 ```
@@ -428,6 +476,20 @@ fn main {
 	push (100) // (100)
 	std::log   // (2)
 }
+```
+
+#### More functions
+```
+std::abs
+std::acos
+std::asin
+std::atan
+std::ceil
+std::cos
+std::exp
+std::floor
+std::sin
+std::tan
 ```
 
 #### constants
