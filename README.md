@@ -268,6 +268,15 @@ fn main {
 }
 ```
 
+#### dup
+Duplicates the topmost element of the stack.
+```
+fn main {
+	push (1) // (1)
+	dup      // (1, 1)
+}
+```
+
 #### eval
 This is used to evaluate one-line expressions.
 ```
