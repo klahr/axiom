@@ -65,8 +65,8 @@ fn duplicate_top {
 }
 
 fn main {
-	push (1)         // (1)
-	duplicate_top () // (1, 1)
+	push (1)      // (1)
+	duplicate_top // (1, 1)
 }
 ```
 This code initiates a function call that takes the top value from the stack and pushes it.
