@@ -1,23 +1,16 @@
 #ifndef LEXER_H
 #define LEXER_H
 
+#include <stddef.h>
 #include "token.h"
 
-namespace ax {
-	class Lexer {
-	public:
-		Lexer(const char* source);
+typedef struct {
+	const char* source;
+	size_t position;
+}lexer_t;
 
-		Token getNextToken();
-	
-	private:
-		Token getIdentifier();
-		Token getNumber();
-
-		const char* mSource;
-		size_t mPosition;
-	};
-}
+void Lexer_Init(lexer_t* l, const char* source);
+void Lexer_GetNextToken(lexer_t* l, token_t* token);
 
 #endif
 
