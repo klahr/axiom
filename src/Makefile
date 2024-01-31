@@ -1,7 +1,7 @@
-CC = go
-CFLAGS = build -o ../bin/axiom
+CC = clang++
+CFLAGS = -g -o ../bin/axiom
 
-all: main.go
+all: main.cc lexer.cc
 	$(CC) $(CFLAGS) $^
 
 clean:
