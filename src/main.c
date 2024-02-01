@@ -23,6 +23,10 @@ int main(int argc, char** argv) {
 		if (strcmp(argv[i], "--stack-depth") == 0) {
 			if (i < argc - 1) {
 				stack_depth = atoi(argv[++i]);
+				if (stack_depth <= 0) {
+					printf("axiom: \x1b[1;31merror:\x1b[0;1m invalid stack depth: '%s'\x1b[0;0m\n", argv[i]);
+					return 1;
+				}
 			} else {
 				printf("axiom: \x1b[1;31merror:\x1b[0;1m missing stack depth\x1b[0;0m\n");
 				return 1;
