@@ -4,6 +4,8 @@
 #include <string.h>
 #include <stdlib.h>
 #include <unistd.h>
+#include <sys/utsname.h>
+
 void help() {
 	printf("OVERVIEW: axiom compiler\n\n");
 	printf("USAGE: axiom [options] file...\n\n");
@@ -27,6 +29,10 @@ int main(int argc, char** argv) {
 			printf("axiom version 0.0.1\n");
 			char buffer[4096] = { 0 };
 			ssize_t len = readlink("/proc/self/exe", buffer, sizeof(buffer) - 1);
+			struct utsname system_info;
+			if (uname(&system_info) == 0) {
+				printf("Target: %s-%s\n", system_info.machine, system_info.sysname);
+			}
 			if (len != -1) {
 				printf("InstalledDir: %s\n", buffer);
 			}
