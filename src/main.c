@@ -12,11 +12,13 @@ void help() {
 	printf("OPTIONS:\n");
 	printf("  --stack-depth <value>\n");
 	printf("                          Override the default stack depth of 16384.\n");
+	printf("  --verbose               Use verbose output.\n");
 }
 
 int main(int argc, char** argv) {
 	int stack_depth = 16384;
 	int source_files_start = 0;
+	int verbose = 0;
 	for (int i = 1; i < argc; ++i) {
 		if (strcmp(argv[i], "--stack-depth") == 0) {
 			if (i < argc - 1) {
@@ -40,6 +42,8 @@ int main(int argc, char** argv) {
 		} else if (strcmp(argv[i], "--help") == 0) {
 			help();
 			return 0;
+		} else if (strcmp(argv[i], "--verbose") == 0) {
+			verbose = 1;
 		} else {
 			source_files_start = i;
 			break;
@@ -55,6 +59,9 @@ int main(int argc, char** argv) {
 		if (!File_Exists(argv[i])) {
 			printf("axiom: \x1b[1;31merror:\x1b[0;1m no such file or directory '%s'\x1b[0;0m\n", argv[i]);
 			return 1;
+		}
+		if (verbose) {
+			printf("file: %s\n", argv[i]);
 		}
 	}
 	return 0;
