@@ -1,7 +1,7 @@
 CC = clang
 CFLAGS = -g -o ../bin/axiom
 
-all: main.c lexer.c
+all: file.c generator.c main.c lexer.c
 	$(CC) $(CFLAGS) $^
 
 clean:

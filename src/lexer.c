@@ -20,6 +20,10 @@ void Lexer_GetIdentifier(lexer_t* l, token_t* token) {
 		token->type = Keyword;
 		strcpy(token->name, identifier);
 		token->number = 0;
+	} else if (strcmp(identifier, "use") == 0) {
+		token->type = Keyword;
+		strcpy(token->name, identifier);
+		token->number = 0;
 	} else {
 		token->type = Keyword;
 		strcpy(token->name, identifier);
@@ -91,6 +95,11 @@ void Lexer_GetNextToken(lexer_t* l, token_t* token) {
 			case ',':
 				token->type = Comma;
 				strcpy(token->name, "comma");
+				token->number = 0;
+				return;
+			case ';':
+				token->type = EndOfLine;
+				strcpy(token->name, ";");
 				token->number = 0;
 				return;
 		}
