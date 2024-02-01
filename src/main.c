@@ -3,6 +3,7 @@
 #include <stdio.h>
 #include <string.h>
 #include <stdlib.h>
+#include <unistd.h>
 
 int main(int argc, char** argv) {
 	int stack_depth = 16384;
@@ -15,6 +16,14 @@ int main(int argc, char** argv) {
 				printf("axiom: \x1b[1;31merror:\x1b[0;1m missing stack depth\x1b[0;0m\n");
 				return 1;
 			}
+		} else if (strcmp(argv[i], "--version") == 0) {
+			printf("axiom version 0.0.1\n");
+			char buffer[4096] = { 0 };
+			ssize_t len = readlink("/proc/self/exe", buffer, sizeof(buffer) - 1);
+			if (len != -1) {
+				printf("InstalledDir: %s\n", buffer);
+			}
+			return 0;
 		} else {
 			source_files_start = i;
 			break;
