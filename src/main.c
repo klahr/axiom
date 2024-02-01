@@ -4,6 +4,13 @@
 #include <string.h>
 #include <stdlib.h>
 #include <unistd.h>
+void help() {
+	printf("OVERVIEW: axiom compiler\n\n");
+	printf("USAGE: axiom [options] file...\n\n");
+	printf("OPTIONS:\n");
+	printf("  --stack-depth <value>\n");
+	printf("                          Override the default stack depth of 16384.\n");
+}
 
 int main(int argc, char** argv) {
 	int stack_depth = 16384;
@@ -23,6 +30,9 @@ int main(int argc, char** argv) {
 			if (len != -1) {
 				printf("InstalledDir: %s\n", buffer);
 			}
+			return 0;
+		} else if (strcmp(argv[i], "--help") == 0) {
+			help();
 			return 0;
 		} else {
 			source_files_start = i;
