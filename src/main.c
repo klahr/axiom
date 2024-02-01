@@ -44,6 +44,9 @@ int main(int argc, char** argv) {
 			return 0;
 		} else if (strcmp(argv[i], "--verbose") == 0) {
 			verbose = 1;
+		} else if (strncmp(argv[i], "-", 1) == 0) {
+			printf("axiom: \x1b[1;31merror:\x1b[0;1m unknown argument: '%s'\x1b[0;0m\n", argv[i]);
+			return 1;
 		} else {
 			source_files_start = i;
 			break;
