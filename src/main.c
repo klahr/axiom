@@ -1,17 +1,39 @@
 #include "lexer.h"
 #include "file.h"
 #include <stdio.h>
-
-const char* src = 
-"fn main {"
-"	push (1, 2);"
-"	add;"
-"	write;"
-"}";
+#include <string.h>
+#include <stdlib.h>
 
 int main(int argc, char** argv) {
-	file_t f;
+	int stack_depth = 16384;
+	int source_files_start = 0;
+	for (int i = 1; i < argc; ++i) {
+		if (strcmp(argv[i], "--stack-depth") == 0) {
+			if (i < argc - 1) {
+				stack_depth = atoi(argv[++i]);
+			} else {
+				printf("axiom: \x1b[1;31merror:\x1b[0;1m missing stack depth\x1b[0;0m\n");
+				return 1;
+			}
+		} else {
+			source_files_start = i;
+			break;
+		}
+	}
 
+	if (source_files_start == 0) {
+		printf("axiom: \x1b[1;31merror:\x1b[0;1m no input files\x1b[0;0m\n");
+		return 1;
+	}
+
+	for (int i = source_files_start; i < argc; ++i) {
+		if (!File_Exists(argv[i])) {
+			printf("axiom: \x1b[1;31merror:\x1b[0;1m no such file or directory '%s'\x1b[0;0m\n", argv[i]);
+			return 1;
+		}
+	}
+	return 0;
+	file_t f;
 	File_Open(&f, argv[1]);
 
 	printf("'%s'", f.buffer);

@@ -1,6 +1,7 @@
 #include "file.h"
 #include <stdlib.h>
 #include <stdio.h>
+#include <unistd.h>
 
 int File_Open(file_t* f, const char* filename) {
 	f->buffer = NULL;
@@ -33,5 +34,9 @@ int File_Open(file_t* f, const char* filename) {
 
 void File_Close(file_t* f) {
 	free(f->buffer);
+}
+
+int File_Exists(const char* filename) {
+	return access(filename, F_OK) != -1;
 }
 

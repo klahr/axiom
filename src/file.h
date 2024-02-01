@@ -12,6 +12,7 @@ typedef struct {
 
 int File_Open(file_t* f, const char* filename);
 void File_Close(file_t* f);
+int File_Exists(const char* filename);
 
 #ifdef __cplusplus
 }
