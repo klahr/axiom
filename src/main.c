@@ -1,5 +1,6 @@
 #include "lexer.h"
 #include "file.h"
+#include "module.h"
 #include <stdio.h>
 #include <string.h>
 #include <stdlib.h>
@@ -71,26 +72,42 @@ int main(int argc, char** argv) {
 			printf("file: %s\n", argv[i]);
 		}
 	}
-	return 0;
-	file_t f;
-	File_Open(&f, argv[1]);
 
-	printf("'%s'", f.buffer);
+	for (int i = source_files_start; i < argc; ++i) {
+		file_t f;
+		File_Open(&f, argv[1]);
 
-	lexer_t l;
-	Lexer_Init(&l, f.buffer);
+		printf("'%s'", f.buffer);
 
-	while (1) {
-		token_t t;
-		Lexer_GetNextToken(&l, &t);
-		if (t.type == Eof) {
-			break;
+		lexer_t l;
+		Lexer_Init(&l, f.buffer);
+
+		char module_path[4096] = { 0 };
+
+		while (1) {
+			token_t t;
+			Lexer_GetNextToken(&l, &t);
+			if (t.type == Eof) {
+				break;
+			}
+			switch (t.type) {
+			case Module:
+				if (Module_Resolve(argv[i], t.name, module_path, sizeof(module_path))) {
+					printf("module found: %s\n", module_path);
+				} else {
+					printf("module not found: %s\n", t.name);
+				}
+				break;
+			default:
+				//printf("axiom: warning: unhandled type\n");
+				break;
+			}
+			//printf("type: %d, name: %s number: %f\n", t.type, t.name, t.number);
 		}
-		printf("type: %d, name: %s number: %f\n", t.type, t.name, t.number);
-	}
-	fflush(stdout);
+		fflush(stdout);
 
-	File_Close(&f);
+		File_Close(&f);
+	}
 
 	return 0;
 }

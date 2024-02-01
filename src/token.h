@@ -11,7 +11,8 @@ enum token_type {
 	LeftBrace,
 	RightBrace,
 	Comma,
-	EndOfLine
+	EndOfLine,
+	Module
 };
 
 typedef struct {
