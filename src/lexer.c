@@ -13,7 +13,7 @@ void Lexer_GetIdentifier(lexer_t* l, token_t* token) {
 	}
 
 	if (strcmp(identifier, "fn") == 0) {
-		token->type = Keyword;
+		token->type = Function;
 		strcpy(token->name, identifier);
 		token->number = 0;
 	} else if (strcmp(identifier, "push") == 0) {
@@ -25,7 +25,7 @@ void Lexer_GetIdentifier(lexer_t* l, token_t* token) {
 		strcpy(token->name, identifier);
 		token->number = 0;
 	} else {
-		token->type = Keyword;
+		token->type = Identifier;
 		strcpy(token->name, identifier);
 		token->number = 0;
 	}
@@ -38,6 +38,7 @@ void Lexer_GetNumber(lexer_t* l, token_t* token) {
 	while (l->position < length && isdigit(l->source[l->position])) {
 		number[strlen(number)] = l->source[l->position];
 		++l->position;
+		++l->column;
 	}
 
 	token->type = Number;
@@ -48,12 +49,19 @@ void Lexer_GetNumber(lexer_t* l, token_t* token) {
 void Lexer_Init(lexer_t* l, const char* source) {
 	l->source = source;
 	l->position = 0;
+	l->row = 1;
+	l->column = 1;
 }
 
 void Lexer_GetNextToken(lexer_t* l, token_t* token) {
 	const size_t length = strlen(l->source);	
 
 	while (l->position < length && isspace(l->source[l->position])) {
+		if (l->source[l->position] == '\n') {
+			++l->row;
+			l->column = 0;
+		}
+		++l->column;
 		++l->position;
 	}
 	
@@ -66,11 +74,22 @@ void Lexer_GetNextToken(lexer_t* l, token_t* token) {
 
 	char c = l->source[l->position];
 	if (isalpha(c)) {
-		return Lexer_GetIdentifier(l, token);
+		token->row = l->row;
+		token->column = l->column;
+		Lexer_GetIdentifier(l, token);
+		l->column += strlen(token->name);
+		return;
 	} else if (isdigit(c)) {
-		return Lexer_GetNumber(l, token);
+		token->row = l->row;
+		token->column = l->column;
+		Lexer_GetNumber(l, token);
+		l->column += strlen(token->name);
+		return;
 	} else {
+		token->row = l->row;
+		token->column = l->column;
 		++l->position;
+		++l->column;
 		switch (c) {
 			case '{':
 				token->type = LeftBrace;

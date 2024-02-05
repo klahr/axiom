@@ -5,7 +5,10 @@
 #include <string.h>
 #include <stdlib.h>
 #include <unistd.h>
+#include <libgen.h>
 #include <sys/utsname.h>
+
+int verbose;
 
 void help() {
 	printf("OVERVIEW: axiom compiler\n\n");
@@ -16,10 +19,41 @@ void help() {
 	printf("  --verbose               Use verbose output.\n");
 }
 
+int on_module_token(lexer_t* l, const char* filename) {
+	token_t t;
+	Lexer_GetNextToken(l, &t);
+	printf("debug: resolving module: %s\n", t.name);
+	char module_path[4096] = { 0 };
+	if (Module_Resolve(filename, t.name, module_path, sizeof(module_path))) {
+		return 1;
+	} else {
+		printf("axiom: \x1b[1;31mfatal error:\x1b[0;1m '%s' module not found\x1b[0;0m\n", t.name);
+		return 0;
+	}
+}
+
+int on_function(lexer_t* l, const char* filename) {
+	token_t t;
+	Lexer_GetNextToken(l, &t);
+	if (t.type != Identifier) {
+		char fname[256];
+		strcpy(fname, filename);
+		printf("%s:%d:%d \x1b[1;31merror:\x1b[0;1m expected identifier\x1b[0;0m\n", basename(fname), t.row, t.column);
+		return 0;
+	}
+	if (verbose) {
+		printf("debug: on_function: %s\n", t.name);
+	}
+
+//	Lexer_
+	
+	return 1;
+}
+
 int main(int argc, char** argv) {
 	int stack_depth = 16384;
 	int source_files_start = 0;
-	int verbose = 0;
+	verbose = 0;
 	for (int i = 1; i < argc; ++i) {
 		if (strcmp(argv[i], "--stack-depth") == 0) {
 			if (i < argc - 1) {
@@ -69,20 +103,18 @@ int main(int argc, char** argv) {
 			return 1;
 		}
 		if (verbose) {
-			printf("file: %s\n", argv[i]);
+			printf("debug: file: %s\n", argv[i]);
 		}
 	}
 
 	for (int i = source_files_start; i < argc; ++i) {
 		file_t f;
-		File_Open(&f, argv[1]);
+		File_Open(&f, argv[i]);
 
-		printf("'%s'", f.buffer);
+		//printf("'%s'", f.buffer);
 
 		lexer_t l;
 		Lexer_Init(&l, f.buffer);
-
-		char module_path[4096] = { 0 };
 
 		while (1) {
 			token_t t;
@@ -92,10 +124,13 @@ int main(int argc, char** argv) {
 			}
 			switch (t.type) {
 			case Module:
-				if (Module_Resolve(argv[i], t.name, module_path, sizeof(module_path))) {
-					printf("module found: %s\n", module_path);
-				} else {
-					printf("module not found: %s\n", t.name);
+				if (!on_module_token(&l, argv[i])) {
+					return 1;
+				}
+				break;
+			case Function:
+				if (!on_function(&l, argv[i])) {
+					return 1;
 				}
 				break;
 			default:

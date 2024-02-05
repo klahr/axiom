@@ -12,13 +12,16 @@ enum token_type {
 	RightBrace,
 	Comma,
 	EndOfLine,
-	Module
+	Module,
+	Function
 };
 
 typedef struct {
 	enum token_type type;
 	char name[128];
 	double number;
+	int row;
+	int column;	
 }token_t;
 
 #endif

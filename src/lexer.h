@@ -11,6 +11,8 @@ extern "C" {
 typedef struct {
 	const char* source;
 	size_t position;
+	int row;
+	int column;
 }lexer_t;
 
 void Lexer_Init(lexer_t* l, const char* source);
