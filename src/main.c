@@ -32,12 +32,85 @@ int on_module_token(lexer_t* l, const char* filename) {
 	}
 }
 
+int on_push_on_stack(lexer_t* l, token_t* t, const char* filename) {
+	char fname[256];
+	strcpy(fname, filename);
+	while (1) {
+		Lexer_GetNextToken(l, t);
+		switch (t->type) {
+			case RightParen:
+				Lexer_GetNextToken(l, t);
+				if (t->type == EndOfLine) {
+					return 1;
+				} else {
+					printf("%s:%d:%d \x1b[1;31merror:\x1b[0;1m expexted ';' after expression\x1b[0;0m\n", basename(fname), t->row, t->column);
+					return 0;
+				}
+			case Number:
+				printf("debug: push: %f\n", t->number);
+			break;
+			case Comma:
+			break;
+			default:
+				printf("%s:%d:%d \x1b[1;31merror:\x1b[0;1m use of undeclared identifier '%s'\x1b[0;0m\n", basename(fname), t->row, t->column, t->name);
+				return 0;
+		}
+	}
+	return 1;
+}
+
+int on_push(lexer_t* l, token_t* t, const char* filename) {
+	char fname[256];
+	strcpy(fname, filename);
+	Lexer_GetNextToken(l, t);
+	switch (t->type) {
+		case LeftParen:
+			return on_push_on_stack(l, t, filename);
+		break;
+		case EndOfLine:
+			// TODO: Do push.
+			return 1;
+		default:
+		break;
+	}
+	printf("%s:%d:%d \x1b[1;31merror:\x1b[0;1m expected expression\x1b[0;0m\n", basename(fname), t->row, t->column);
+	return 0;
+}
+
+int on_write(lexer_t* l, token_t* t, const char* filename) {
+	char fname[256];
+	strcpy(fname, filename);
+	printf("debug: todo: write\n");
+	// TODO: Write stack to stdout.
+	Lexer_GetNextToken(l, t);
+	if (t->type == EndOfLine) {
+		return 1;
+	} else {
+		printf("%s:%d:%d \x1b[1;31merror:\x1b[0;1m expexted ';' after expression\x1b[0;0m\n", basename(fname), t->row, t->column);
+		return 0;
+	}
+}
+
+int on_keyword(lexer_t* l, token_t* t, const char* filename) {
+	char fname[256];
+	strcpy(fname, filename);
+	if (strcmp(t->name, "push") == 0) {
+		return on_push(l, t, filename);
+	} else if (strcmp(t->name, "write") == 0) {
+		return on_write(l, t, filename);
+	} else {
+		printf("%s:%d:%d \x1b[1;31merror:\x1b[0;1m use of undeclared identifier '%s'\x1b[0;0m\n", basename(fname), t->row, t->column, t->name);
+		return 0;
+	}
+	return 1;
+}
+
 int on_function(lexer_t* l, const char* filename) {
+	char fname[256];
+	strcpy(fname, filename);
 	token_t t;
 	Lexer_GetNextToken(l, &t);
 	if (t.type != Identifier) {
-		char fname[256];
-		strcpy(fname, filename);
 		printf("%s:%d:%d \x1b[1;31merror:\x1b[0;1m expected identifier\x1b[0;0m\n", basename(fname), t.row, t.column);
 		return 0;
 	}
@@ -45,7 +118,28 @@ int on_function(lexer_t* l, const char* filename) {
 		printf("debug: on_function: %s\n", t.name);
 	}
 
-//	Lexer_
+	Lexer_GetNextToken(l, &t);
+	if (t.type != LeftBrace) {
+		printf("%s:%d:%d \x1b[1;31merror:\x1b[0;1m expected '{'\x1b[0;0m\n", basename(fname), t.row, t.column);
+		return 0;
+	}
+
+	while (1) {
+		Lexer_GetNextToken(l, &t);
+		switch (t.type) {
+			case RightBrace:
+				return 1;
+			case Keyword:
+				if (!on_keyword(l, &t, filename)) {
+					return 0;
+				}
+				break;
+			default:
+				printf("got: %d %s\n", t.type, t.name);
+				printf("%s:%d:%d \x1b[1;31merror:\x1b[0;1m expected '}'\x1b[0;0m\n", basename(fname), t.row, t.column);
+				return 0;
+		}
+	};
 	
 	return 1;
 }

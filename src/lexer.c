@@ -24,6 +24,10 @@ void Lexer_GetIdentifier(lexer_t* l, token_t* token) {
 		token->type = Module;
 		strcpy(token->name, identifier);
 		token->number = 0;
+	} else if (strcmp(identifier, "write") == 0) {
+		token->type = Keyword;
+		strcpy(token->name, identifier);
+		token->number = 0;
 	} else {
 		token->type = Identifier;
 		strcpy(token->name, identifier);
