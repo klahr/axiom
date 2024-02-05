@@ -22,6 +22,14 @@ fn main {
 	write
 }
 ```
+### Hello World!
+```
+use std
+
+fn main {
+    std::print "hello, world!\n"
+}
+```
 
 ## Introduction
 Axiom exclusively employs a singular data type—64-bit float. Additionally, it features a stack that supports fundamental operations such as `push`, `pop`, and others. Notably, the language has no stack allocated variables, return values, or any other states beyond the stack.
