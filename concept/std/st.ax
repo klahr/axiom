@@ -1,0 +1,10 @@
+package std
+
+fn push(x) {
+	ffi::std_push(x)
+}
+
+fn pop() {
+	ffi::std_pop()
+}
+

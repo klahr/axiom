@@ -1,0 +1,6 @@
+package std
+
+fn print_st {
+	ffi::std_print_st
+}
+
