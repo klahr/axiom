@@ -3,6 +3,7 @@ package main
 import (
 	"flag"
 	"fmt"
+	"strings"
 
 	"git.sr.ht/~klahr/axiom/ax"
 )
@@ -21,17 +22,39 @@ func main() {
 		}
 	}*/
 
+	/*
+			input := `use std
+		use math
+
+		fn main() {
+			std.push 9.0
+			math.sqrt
+			std.print_st
+		}`
+	*/
 	input := `use std
 use math
 
 fn main() {
-	std.push 9.0
-	math.sqrt
-	std.print_st
-}`
+}
+`
 
+	var tokens []ax.Token
 	lexer := ax.NewLexer(input)
-	for tok := lexer.NextToken(); tok.Type != ax.EOF; tok = lexer.NextToken() {
-		fmt.Printf("%+v\n", tok)
+	for t := lexer.NextToken(); t.Type != ax.EOF; t = lexer.NextToken() {
+		fmt.Printf("%+v\n", t)
+		tokens = append(tokens, t)
+	}
+
+	parser := ax.NewParser(tokens)
+	if p, errs := parser.Parse(); len(errs) > 0 {
+		for _, err := range errs {
+			fmt.Println(err)
+		}
+	} else {
+		fmt.Printf("%+v\n", p)
+		ci := ax.GenerateCCode(&p)
+		fmt.Println(ci.Source)
+		fmt.Printf("gcc %s -o %s\n", strings.Join(ci.CFlags, " "), args.Output)
 	}
 }
