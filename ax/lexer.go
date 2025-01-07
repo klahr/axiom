@@ -78,12 +78,12 @@ func (l *Lexer) preProcess(s string) string {
 }
 
 func (l *Lexer) namespace(n, s string) string {
-	regex := regexp.MustCompile(`fn (\w+)\(\)`)
+	regex := regexp.MustCompile(`fn (\w+)\(`)
 	output := regex.ReplaceAllStringFunc(s, func(match string) string {
 		submatches := regex.FindStringSubmatch(match)
 		if len(submatches) > 1 {
 			functionName := submatches[1]
-			return fmt.Sprintf("fn %s.%s()", n, functionName)
+			return fmt.Sprintf("fn %s.%s(", n, functionName)
 		}
 		return match
 	})

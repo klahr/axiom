@@ -37,6 +37,7 @@ func main() {
 fn main() {
 	// Coolers.
 	std.push 9.0
+	std.exit 1
 }
 `
 

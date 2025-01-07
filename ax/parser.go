@@ -78,6 +78,13 @@ func (p *Parser) Parse() (Program, []error) {
 					}
 				}
 			}
+		case INLINE_C:
+			if n, err := p.parseInlineC(); err != nil {
+				errs = append(errs, err)
+			} else {
+				pgm.Body = append(pgm.Body, n)
+			}
+			p.current++
 		default:
 			errs = append(errs, fmt.Errorf("unexpected token %s", t.Type))
 			p.current++

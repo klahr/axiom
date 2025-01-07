@@ -14,9 +14,13 @@ func GenerateCCode(program *Program) CompilerInstructions {
 	var ci CompilerInstructions
 	sb := strings.Builder{}
 
-	sb.WriteString("long double st[4][128] = {0}; // stack\n")
-	sb.WriteString("int sid = 0; // stack index\n")
-	sb.WriteString("int top = 0; // top element\n\n")
+	sb.WriteString("#define AX_STACK_COUNT 4\n")
+	sb.WriteString("#define AX_STACK_SIZE 128\n\n")
+	sb.WriteString("long double st[AX_STACK_COUNT][AX_STACK_SIZE] = {0}; // stack\n")
+	sb.WriteString("int sids[AX_STACK_COUNT] = {0}; // stack index\n")
+	sb.WriteString("int tops[AX_STACK_COUNT] = {0}; // top element\n")
+	sb.WriteString("int* sid = sids; // stack index pointer\n")
+	sb.WriteString("int* top = tops; // top element pointer\n\n")
 	for _, node := range program.Body {
 		switch n := node.(type) {
 		case FunctionDeclaration:
