@@ -25,7 +25,13 @@ func GenerateCCode(program *Program) CompilerInstructions {
 			} else {
 				params = "void"
 			}
-			s := fmt.Sprintf("%s %s(%s) {\n", n.ReturnType, n.Name, params)
+			s := fmt.Sprintf("%s %s(%s)\n", n.ReturnType, n.Name, params)
+			sb.WriteString(s)
+		case ScopeBegin:
+			s := fmt.Sprintf("{\n")
+			sb.WriteString(s)
+		case ScopeEnd:
+			s := fmt.Sprintf("}\n")
 			sb.WriteString(s)
 		}
 	}

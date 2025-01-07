@@ -28,7 +28,10 @@ type FunctionDeclaration struct {
 	Parameters []Parameter
 }
 
-type FunctionEnd struct {
+type ScopeBegin struct {
+}
+
+type ScopeEnd struct {
 }
 
 func NewParser(tokens []Token) *Parser {
@@ -52,6 +55,18 @@ func (p *Parser) Parse() (Program, []error) {
 				errs = append(errs, err)
 			} else {
 				pgm.Body = append(pgm.Body, n)
+				t = p.tokens[p.current]
+				if t.Type != LBRACE {
+					errs = append(errs, fmt.Errorf("expected LBRACE, got %s", t.Type))
+				} else {
+					pgm.Body = append(pgm.Body, ScopeBegin{})
+					p.current++
+					if ns, err := p.parseScope(); err != nil {
+						errs = append(errs, err)
+					} else {
+						pgm.Body = append(pgm.Body, ns...)
+					}
+				}
 			}
 		default:
 			errs = append(errs, fmt.Errorf("unexpected token %s", t.Type))
@@ -91,25 +106,30 @@ func (p *Parser) parseFn() (Node, error) {
 	if t.Type != LPAREN {
 		return nil, fmt.Errorf("expected LPAREN, got %s", t.Type)
 	}
+	// TODO: Parse parameters.
 	p.current++
 	t = p.tokens[p.current]
 	if t.Type == RPAREN {
 		p.current++
 		t = p.tokens[p.current]
-		if t.Type != LBRACE {
-			return nil, fmt.Errorf("expected LBRACE, got %s", t.Type)
-		}
-		p.current++
-		t = p.tokens[p.current]
-		if t.Type != RBRACE {
-			// TODO: Parse function body.
-		}
-		p.current++
 		return fd, nil
-	} else {
-		// TODO: Support params
 	}
 
 	p.current++
 	return nil, nil
+}
+
+func (p *Parser) parseScope() ([]Node, error) {
+	var nodes []Node
+	for p.current < len(p.tokens) {
+		t := p.tokens[p.current]
+		switch t.Type {
+		case RBRACE:
+			p.current++
+			nodes = append(nodes, ScopeEnd{})
+			return nodes, nil
+		}
+	}
+
+	return nodes, nil
 }
