@@ -50,6 +50,9 @@ func GenerateCCode(program *Program) CompilerInstructions {
 		case ScopeEnd:
 			s := fmt.Sprintf("}\n\n")
 			sb.WriteString(s)
+		case InlineC:
+			s := fmt.Sprintf("\t%s\n", n.Code)
+			sb.WriteString(s)
 		}
 	}
 

@@ -28,6 +28,10 @@ type FunctionDeclaration struct {
 	Parameters []Parameter
 }
 
+type InlineC struct {
+	Code string
+}
+
 type FunctionCall struct {
 	Name string
 	Args []string
@@ -131,6 +135,13 @@ func (p *Parser) parseFn() (Node, error) {
 	return fd, nil
 }
 
+func (p *Parser) parseInlineC() (Node, error) {
+	t := p.tokens[p.current]
+	return InlineC{
+		Code: t.Literal,
+	}, nil
+}
+
 func (p *Parser) parseScope() ([]Node, error) {
 	var nodes []Node
 	var fnCall FunctionCall
@@ -151,6 +162,13 @@ func (p *Parser) parseScope() ([]Node, error) {
 			p.current++
 		case FLOAT:
 			fnCall.Args = append(fnCall.Args, t.Literal)
+			p.current++
+		case INLINE_C:
+			if n, err := p.parseInlineC(); err != nil {
+				return nil, err
+			} else {
+				nodes = append(nodes, n)
+			}
 			p.current++
 		default:
 			nodes = append(nodes, fnCall)

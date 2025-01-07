@@ -1,4 +1,5 @@
-fn push(x, y) {
+fn push(x) {
+	ffi::C st[1] = x;
 }
 
 fn pop() {

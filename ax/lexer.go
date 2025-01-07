@@ -24,6 +24,13 @@ func NewLexer(source string) *Lexer {
 	return l
 }
 
+func (l *Lexer) peek() byte {
+	if l.readPosition >= len(l.source) {
+		return 0
+	}
+	return l.source[l.readPosition]
+}
+
 func (l *Lexer) preProcess(s string) string {
 	regex := regexp.MustCompile(`^use (.+)$`)
 
@@ -93,9 +100,23 @@ func (l *Lexer) readChar() {
 	l.readPosition++
 }
 
-func (l *Lexer) skipWhitespace() {
-	for l.ch == ' ' || l.ch == '\t' || l.ch == '\n' || l.ch == '\r' {
+func (l *Lexer) skipComment() {
+	if l.ch == '/' && l.peek() == '/' {
 		l.readChar()
+		l.readChar()
+		for l.ch != '\n' && l.ch != 0 {
+			l.readChar()
+		}
+	}
+}
+
+func (l *Lexer) skipWhitespace() {
+	for l.ch == ' ' || l.ch == '\t' || l.ch == '\n' || l.ch == '\r' || (l.ch == '/' && l.peek() == '/') {
+		if l.ch == '/' && l.peek() == '/' {
+			l.skipComment()
+		} else {
+			l.readChar()
+		}
 	}
 }
 
@@ -121,10 +142,31 @@ func (l *Lexer) readIdentifier() string {
 	return l.source[start:l.position]
 }
 
+func (l *Lexer) readInlineC() string {
+	for i := 0; i < len("ffi::C"); i++ {
+		l.readChar()
+	}
+
+	for l.ch == ' ' || l.ch == '\t' {
+		l.readChar()
+	}
+
+	start := l.position
+	for l.ch != '\n' && l.ch != 0 {
+		l.readChar()
+	}
+	return l.source[start:l.position]
+}
+
 func (l *Lexer) NextToken() Token {
 	var tok Token
 
 	l.skipWhitespace()
+
+	if l.ch == 'f' && l.peek() == 'f' && strings.HasPrefix(l.source[l.position:], "ffi::C") {
+		literal := l.readInlineC()
+		return Token{Type: INLINE_C, Literal: literal}
+	}
 
 	switch l.ch {
 	case ',':
@@ -139,6 +181,8 @@ func (l *Lexer) NextToken() Token {
 		tok = newToken(RPAREN, l.ch)
 	case '.':
 		tok = newToken(DOT, l.ch)
+	case ':':
+		tok = newToken(COLON, l.ch)
 	case 0:
 		tok.Literal = ""
 		tok.Type = EOF
