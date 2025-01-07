@@ -3,6 +3,7 @@ package ax
 type TokenType string
 
 const (
+	COMMA   TokenType = ","
 	DOT     TokenType = "."
 	EOF     TokenType = "EOF"
 	FLOAT   TokenType = "FLOAT"

@@ -33,9 +33,9 @@ func main() {
 		}`
 	*/
 	input := `use std
-use math
 
 fn main() {
+	std.push 9.0
 }
 `
 

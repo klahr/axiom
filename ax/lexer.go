@@ -1,5 +1,13 @@
 package ax
 
+import (
+	"fmt"
+	"os"
+	"path/filepath"
+	"regexp"
+	"strings"
+)
+
 type Lexer struct {
 	source       string
 	position     int
@@ -11,8 +19,68 @@ func NewLexer(source string) *Lexer {
 	l := &Lexer{
 		source: source,
 	}
+	l.source = l.preProcess(l.source)
 	l.readChar()
 	return l
+}
+
+func (l *Lexer) preProcess(s string) string {
+	regex := regexp.MustCompile(`^use (.+)$`)
+
+	lines := strings.Split(s, "\n")
+
+	var outputLines []string
+
+	for _, line := range lines {
+		if matches := regex.FindStringSubmatch(line); matches != nil {
+			path := matches[1]
+
+			if !strings.Contains(path, "/") {
+				folderPath := path
+				pattern := filepath.Join(folderPath, "*.ax")
+				files, err := filepath.Glob(pattern)
+				if err != nil {
+					fmt.Printf("Error reading files in folder %s: %v\n", folderPath, err)
+					continue
+				}
+
+				for _, file := range files {
+					content, err := os.ReadFile(file)
+					if err != nil {
+						fmt.Printf("Error reading file %s: %v\n", file, err)
+						continue
+					}
+					outputLines = append(outputLines, l.namespace(path, string(content)))
+				}
+			} else {
+				filePath := path + ".ax"
+				content, err := os.ReadFile(filePath)
+				if err != nil {
+					fmt.Printf("Error reading file %s: %v\n", filePath, err)
+					continue
+				}
+				outputLines = append(outputLines, l.namespace(strings.TrimSuffix(path, "/"), string(content)))
+			}
+		} else {
+			outputLines = append(outputLines, line)
+		}
+	}
+
+	output := strings.Join(outputLines, "\n")
+	return output
+}
+
+func (l *Lexer) namespace(n, s string) string {
+	regex := regexp.MustCompile(`fn (\w+)\(\)`)
+	output := regex.ReplaceAllStringFunc(s, func(match string) string {
+		submatches := regex.FindStringSubmatch(match)
+		if len(submatches) > 1 {
+			functionName := submatches[1]
+			return fmt.Sprintf("fn %s.%s()", n, functionName)
+		}
+		return match
+	})
+	return output
 }
 
 func (l *Lexer) readChar() {
@@ -59,6 +127,8 @@ func (l *Lexer) NextToken() Token {
 	l.skipWhitespace()
 
 	switch l.ch {
+	case ',':
+		tok = newToken(COMMA, l.ch)
 	case '{':
 		tok = newToken(LBRACE, l.ch)
 	case '}':

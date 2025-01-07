@@ -28,6 +28,11 @@ type FunctionDeclaration struct {
 	Parameters []Parameter
 }
 
+type FunctionCall struct {
+	Name string
+	Args []string
+}
+
 type ScopeBegin struct {
 }
 
@@ -121,13 +126,29 @@ func (p *Parser) parseFn() (Node, error) {
 
 func (p *Parser) parseScope() ([]Node, error) {
 	var nodes []Node
+	var fnCall FunctionCall
+
 	for p.current < len(p.tokens) {
 		t := p.tokens[p.current]
 		switch t.Type {
 		case RBRACE:
+			if fnCall.Name != "" {
+				nodes = append(nodes, fnCall)
+			}
 			p.current++
 			nodes = append(nodes, ScopeEnd{})
 			return nodes, nil
+		case IDENT:
+			fnCall.Name = t.Literal
+			fnCall.Args = []string{}
+			p.current++
+		case FLOAT:
+			fnCall.Args = append(fnCall.Args, t.Literal)
+			p.current++
+		default:
+			nodes = append(nodes, fnCall)
+			fnCall = FunctionCall{}
+			p.current++
 		}
 	}
 
