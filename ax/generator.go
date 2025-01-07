@@ -22,7 +22,14 @@ func GenerateCCode(program *Program) CompilerInstructions {
 		case FunctionDeclaration:
 			var params string
 			if len(n.Parameters) > 0 {
-				// TODO: Support parameters.
+				for p := range n.Parameters {
+					sp := fmt.Sprintf("%s %s", n.Parameters[p].Type, n.Parameters[p].Name)
+					if len(params) > 0 {
+						params += ", " + sp
+					} else {
+						params += sp
+					}
+				}
 			} else {
 				params = "void"
 			}

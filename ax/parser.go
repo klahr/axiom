@@ -57,6 +57,7 @@ func (p *Parser) Parse() (Program, []error) {
 			}
 		case FN:
 			if n, err := p.parseFn(); err != nil {
+				p.current++
 				errs = append(errs, err)
 			} else {
 				pgm.Body = append(pgm.Body, n)
@@ -111,17 +112,23 @@ func (p *Parser) parseFn() (Node, error) {
 	if t.Type != LPAREN {
 		return nil, fmt.Errorf("expected LPAREN, got %s", t.Type)
 	}
-	// TODO: Parse parameters.
-	p.current++
-	t = p.tokens[p.current]
-	if t.Type == RPAREN {
+	for p.current < len(p.tokens) {
 		p.current++
 		t = p.tokens[p.current]
-		return fd, nil
+		if t.Type == RPAREN {
+			p.current++
+			break
+		} else if t.Type == IDENT {
+			fd.Parameters = append(fd.Parameters, Parameter{
+				Type: "long double",
+				Name: t.Literal,
+			})
+		} else if t.Type == COMMA && t.Type != RPAREN {
+		} else {
+			return nil, fmt.Errorf("unexpected token %s", t.Type)
+		}
 	}
-
-	p.current++
-	return nil, nil
+	return fd, nil
 }
 
 func (p *Parser) parseScope() ([]Node, error) {
