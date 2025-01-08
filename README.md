@@ -463,12 +463,12 @@ fn main() {
 std.acos
 std.asin
 std.atan
+std.cbrt
 std.ceil
 std.cos
 std.exp
 std.floor
 std.sin
-std.sqrt
 std.tan
 ```
 
