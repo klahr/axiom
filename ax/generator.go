@@ -37,6 +37,7 @@ func GenerateCCode(program *Program) CompilerInstructions {
 			prefix := "ax_"
 			if n.Name == "main" {
 				prefix = ""
+				params = "void"
 			}
 			s := fmt.Sprintf("%s %s%s(%s)\n", n.ReturnType, prefix, strings.Replace(n.Name, ".", "_", 1), params)
 			sb.WriteString(s)
