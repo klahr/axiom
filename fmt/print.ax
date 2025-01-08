@@ -1,0 +1,16 @@
+::C #include <stdio.h>
+
+fn print() {
+	::C printf("[\n");
+	::C for (int i = 0; i < AX_STACK_COUNT; ++i) {
+	::C     if (ax_stack_ptrs[i] == 0) { continue; }
+	::C     if (i > 0) { printf(",\n"); }
+	::C     printf("  [");
+	::C     for (int j = 0; j < ax_stack_ptrs[i]; ++j) {
+	::C         if (j > 0) { printf(", "); }
+	::C         printf("%f", ax_stacks[i][j]);
+	::C     }
+	::C     printf("]");
+	::C }
+	::C printf("\n]\n");
+}

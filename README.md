@@ -407,7 +407,6 @@ fn main() {
 ### Standard Library
 Axiom includes a standard library containing useful functions and constants.
 
-
 #### fn std.ln
 The natural logarithm.
 ```
