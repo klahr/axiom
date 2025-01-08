@@ -40,6 +40,12 @@ fn do_stuff() {
 }
 
 fn main() {
+	push 2 3
+	print
+	div
+	print
+	pop
+
 	// Coolers.
 	push_a 1 0 0 0
 	push_b 0 1 0 0

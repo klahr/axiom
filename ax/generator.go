@@ -34,14 +34,18 @@ func GenerateCCode(program *Program) CompilerInstructions {
 					}
 				}
 			}
-			s := fmt.Sprintf("%s %s(%s)\n", n.ReturnType, strings.Replace(n.Name, ".", "_", 1), params)
+			prefix := "ax_"
+			if n.Name == "main" {
+				prefix = ""
+			}
+			s := fmt.Sprintf("%s %s%s(%s)\n", n.ReturnType, prefix, strings.Replace(n.Name, ".", "_", 1), params)
 			sb.WriteString(s)
 		case FunctionCall:
 			args := strconv.Itoa(len(n.Args))
 			if len(n.Args) > 0 {
 				args += ", (double)" + strings.Join(n.Args, ", (double)")
 			}
-			s := fmt.Sprintf("\t%s(%s);\n", strings.Replace(n.Name, ".", "_", 1), args)
+			s := fmt.Sprintf("\t%s(%s);\n", "ax_"+strings.Replace(n.Name, ".", "_", 1), args)
 			sb.WriteString(s)
 		case ScopeBegin:
 			s := fmt.Sprintf("{\n")
