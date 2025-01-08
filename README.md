@@ -195,6 +195,8 @@ Jump instructions. Comparison is performed on the top two elements of the stack.
 | `jnz`   | Jump if not zero         |
 | `jz`    | Jump if zero             |
 ```
+use os
+
 fn main() {
 	push 1 1 // (1, 1)
 	je ExitSuccess
