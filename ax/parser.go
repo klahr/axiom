@@ -85,6 +85,8 @@ func (p *Parser) Parse() (Program, []error) {
 				pgm.Body = append(pgm.Body, n)
 			}
 			p.current++
+		case NEW_LINE:
+			p.current++
 		default:
 			errs = append(errs, fmt.Errorf("unexpected token %s", t.Type))
 			p.current++
@@ -175,6 +177,12 @@ func (p *Parser) parseScope() ([]Node, error) {
 				return nil, err
 			} else {
 				nodes = append(nodes, n)
+			}
+			p.current++
+		case NEW_LINE:
+			if fnCall.Name != "" {
+				nodes = append(nodes, fnCall)
+				fnCall = FunctionCall{}
 			}
 			p.current++
 		default:

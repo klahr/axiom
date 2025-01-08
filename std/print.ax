@@ -1,4 +1,0 @@
-ffi::C #include <stdio.h>
-
-fn print_st() {
-}

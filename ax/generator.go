@@ -1,9 +1,13 @@
 package ax
 
 import (
+	_ "embed"
 	"fmt"
 	"strings"
 )
+
+//go:embed data/base.c
+var base string
 
 type CompilerInstructions struct {
 	CFlags []string
@@ -13,14 +17,8 @@ type CompilerInstructions struct {
 func GenerateCCode(program *Program) CompilerInstructions {
 	var ci CompilerInstructions
 	sb := strings.Builder{}
+	sb.WriteString(base)
 
-	sb.WriteString("#define AX_STACK_COUNT 4\n")
-	sb.WriteString("#define AX_STACK_SIZE 128\n\n")
-	sb.WriteString("long double st[AX_STACK_COUNT][AX_STACK_SIZE] = {0}; // stack\n")
-	sb.WriteString("int sids[AX_STACK_COUNT] = {0}; // stack index\n")
-	sb.WriteString("int tops[AX_STACK_COUNT] = {0}; // top element\n")
-	sb.WriteString("int* sid = sids; // stack index pointer\n")
-	sb.WriteString("int* top = tops; // top element pointer\n\n")
 	for _, node := range program.Body {
 		switch n := node.(type) {
 		case FunctionDeclaration:
@@ -44,7 +42,7 @@ func GenerateCCode(program *Program) CompilerInstructions {
 			if len(n.Args) > 0 {
 				args = strings.Join(n.Args, ", ")
 			} else {
-				args = "void"
+				args = ""
 			}
 			s := fmt.Sprintf("\t%s(%s);\n", strings.Replace(n.Name, ".", "_", 1), args)
 			sb.WriteString(s)

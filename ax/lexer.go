@@ -111,7 +111,7 @@ func (l *Lexer) skipComment() {
 }
 
 func (l *Lexer) skipWhitespace() {
-	for l.ch == ' ' || l.ch == '\t' || l.ch == '\n' || l.ch == '\r' || (l.ch == '/' && l.peek() == '/') {
+	for l.ch == ' ' || l.ch == '\t' || l.ch == '\r' || (l.ch == '/' && l.peek() == '/') {
 		if l.ch == '/' && l.peek() == '/' {
 			l.skipComment()
 		} else {
@@ -183,6 +183,8 @@ func (l *Lexer) NextToken() Token {
 		tok = newToken(DOT, l.ch)
 	case ':':
 		tok = newToken(COLON, l.ch)
+	case '\n':
+		tok = newToken(NEW_LINE, l.ch)
 	case 0:
 		tok.Literal = ""
 		tok.Type = EOF

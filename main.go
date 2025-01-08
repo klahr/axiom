@@ -3,6 +3,7 @@ package main
 import (
 	"flag"
 	"fmt"
+	"os"
 	"strings"
 
 	"git.sr.ht/~klahr/axiom/ax"
@@ -32,12 +33,23 @@ func main() {
 			std.print_st
 		}`
 	*/
-	input := `use std
+	input := `use os
+
+fn do_stuff() {
+	set_a
+	pop
+	print
+}
 
 fn main() {
 	// Coolers.
-	std.push 9.0
-	std.exit 1
+	push 9.0
+	push 5.0
+	set_b
+	push 1
+	push 2
+	do_stuff
+	os.exit 1
 }
 `
 
@@ -57,6 +69,7 @@ fn main() {
 		fmt.Printf("%+v\n", p)
 		ci := ax.GenerateCCode(&p)
 		fmt.Println(ci.Source)
+		os.WriteFile("out.c", []byte(ci.Source), 0644)
 		fmt.Printf("gcc %s -o %s\n", strings.Join(ci.CFlags, " "), args.Output)
 	}
 }

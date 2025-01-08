@@ -14,6 +14,7 @@ const (
 	INLINE_C TokenType = "INLINE_C"
 	LBRACE   TokenType = "{"
 	LPAREN   TokenType = "("
+	NEW_LINE TokenType = "NEW_LINE"
 	RBRACE   TokenType = "}"
 	RPAREN   TokenType = ")"
 	USE      TokenType = "USE"
