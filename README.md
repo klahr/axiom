@@ -102,29 +102,6 @@ $ axiom -run main.ax
 7.0
 ```
 
-### Conditionals (not yet supported)
-```
-fn main() {
-	push 1     // (1)
-	if top[0] == 1 {
-		push 2 // (1, 2)
-	} else {
-		push 3 // (1, 3)
-	}
-}
-```
-
-### Loops (not yet supported)
-
-This section is pretty much a placeholder.
-```
-fn main() {
-	for i = range 0..9 {
-		push i
-	} // (0, 1, 2, 3, 4, 5, 6, 7, 8, 9)
-}
-```
-
 ### Simple examples
 Perform the addition of two numbers and output the result to the standard output (`stdout`). The contents of the stack are presented within parentheses. Each `main` function executes the same addition operation but employs distinct approaches.
 
