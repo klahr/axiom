@@ -196,11 +196,15 @@ Jump instructions. Comparison is performed on the top two elements of the stack.
 | `jz`    | Jump if zero             |
 ```
 fn main() {
-    push 1 1 // (1, 1)
-    je Exit
+	push 1 1 // (1, 1)
+	je ExitSuccess
+	jmp ExitFail
 
-Exit:
-    os.exit 0
+ExitSuccess:
+	os.exit 0
+
+ExitFail:
+	os.exit 1
 }
 ```
 
