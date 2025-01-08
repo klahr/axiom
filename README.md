@@ -430,7 +430,7 @@ std.asin
 std.atan
 std.ceil
 std.cos
-std.exp (not yet supported)
+std.exp
 std.floor
 std.sin
 std.sqrt
