@@ -60,11 +60,32 @@ func GenerateCCode(program *Program) CompilerInstructions {
 		case Const:
 			s := fmt.Sprintf("\tconst double ax_%s = %s;\n", strings.Replace(n.Name, ".", "_", 1), n.Value)
 			sb.WriteString(s)
-		case Lable:
+		case Label:
 			s := fmt.Sprintf("%s:;\n", n.Name)
 			sb.WriteString(s)
 		case Jump:
-			s := fmt.Sprintf("\tgoto %s;\n", n.Lable)
+			s := fmt.Sprintf("\tgoto %s;\n", n.Label)
+			sb.WriteString(s)
+		case Je:
+			s := fmt.Sprintf("\tif (ax_stack[*ax_stack_ptr - 1] == ax_stack[*ax_stack_ptr - 2]) goto %s;\n", n.Label)
+			sb.WriteString(s)
+		case Jg:
+			s := fmt.Sprintf("\tif (ax_stack[*ax_stack_ptr - 1] > ax_stack[*ax_stack_ptr - 2]) goto %s;\n", n.Label)
+			sb.WriteString(s)
+		case Jge:
+			s := fmt.Sprintf("\tif (ax_stack[*ax_stack_ptr - 1] >= ax_stack[*ax_stack_ptr - 2]) goto %s;\n", n.Label)
+			sb.WriteString(s)
+		case Jl:
+			s := fmt.Sprintf("\tif (ax_stack[*ax_stack_ptr - 1] < ax_stack[*ax_stack_ptr - 2]) goto %s;\n", n.Label)
+			sb.WriteString(s)
+		case Jle:
+			s := fmt.Sprintf("\tif (ax_stack[*ax_stack_ptr - 1] <= ax_stack[*ax_stack_ptr - 2]) goto %s;\n", n.Label)
+			sb.WriteString(s)
+		case Jz:
+			s := fmt.Sprintf("\tif (ax_stack[*ax_stack_ptr - 1] == 0) goto %s;\n", n.Label)
+			sb.WriteString(s)
+		case Jnz:
+			s := fmt.Sprintf("\tif (ax_stack[*ax_stack_ptr - 1] != 0) goto %s;\n", n.Label)
 			sb.WriteString(s)
 		}
 	}

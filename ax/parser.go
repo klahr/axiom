@@ -45,13 +45,22 @@ type FunctionCall struct {
 	Args []string
 }
 
-type Lable struct {
+type Label struct {
 	Name string
 }
 
 type Jump struct {
-	Lable string
+	Label string
 }
+
+type Je Jump
+type Jg Jump
+type Jge Jump
+type Jl Jump
+type Jle Jump
+type Jne Jump
+type Jnz Jump
+type Jz Jump
 
 type ScopeBegin struct {
 }
@@ -145,7 +154,95 @@ func (p *Parser) parseJmp() (Node, error) {
 		return nil, fmt.Errorf("expected IDENT, got %s", t.Type)
 	}
 	return Jump{
-		Lable: t.Literal,
+		Label: t.Literal,
+	}, nil
+}
+
+func (p *Parser) parseJe() (Node, error) {
+	p.current++
+	t := p.tokens[p.current]
+	if t.Type != IDENT {
+		return nil, fmt.Errorf("expected IDENT, got %s", t.Type)
+	}
+	return Je{
+		Label: t.Literal,
+	}, nil
+}
+
+func (p *Parser) parseJg() (Node, error) {
+	p.current++
+	t := p.tokens[p.current]
+	if t.Type != IDENT {
+		return nil, fmt.Errorf("expected IDENT, got %s", t.Type)
+	}
+	return Jg{
+		Label: t.Literal,
+	}, nil
+}
+
+func (p *Parser) parseJge() (Node, error) {
+	p.current++
+	t := p.tokens[p.current]
+	if t.Type != IDENT {
+		return nil, fmt.Errorf("expected IDENT, got %s", t.Type)
+	}
+	return Jge{
+		Label: t.Literal,
+	}, nil
+}
+
+func (p *Parser) parseJl() (Node, error) {
+	p.current++
+	t := p.tokens[p.current]
+	if t.Type != IDENT {
+		return nil, fmt.Errorf("expected IDENT, got %s", t.Type)
+	}
+	return Jl{
+		Label: t.Literal,
+	}, nil
+}
+
+func (p *Parser) parseJle() (Node, error) {
+	p.current++
+	t := p.tokens[p.current]
+	if t.Type != IDENT {
+		return nil, fmt.Errorf("expected IDENT, got %s", t.Type)
+	}
+	return Jle{
+		Label: t.Literal,
+	}, nil
+}
+
+func (p *Parser) parseJne() (Node, error) {
+	p.current++
+	t := p.tokens[p.current]
+	if t.Type != IDENT {
+		return nil, fmt.Errorf("expected IDENT, got %s", t.Type)
+	}
+	return Jne{
+		Label: t.Literal,
+	}, nil
+}
+
+func (p *Parser) parseJnz() (Node, error) {
+	p.current++
+	t := p.tokens[p.current]
+	if t.Type != IDENT {
+		return nil, fmt.Errorf("expected IDENT, got %s", t.Type)
+	}
+	return Jnz{
+		Label: t.Literal,
+	}, nil
+}
+
+func (p *Parser) parseJz() (Node, error) {
+	p.current++
+	t := p.tokens[p.current]
+	if t.Type != IDENT {
+		return nil, fmt.Errorf("expected IDENT, got %s", t.Type)
+	}
+	return Jz{
+		Label: t.Literal,
 	}, nil
 }
 
@@ -221,7 +318,7 @@ func (p *Parser) parseScope() ([]Node, error) {
 			return nodes, nil
 		case IDENT:
 			if p.tokens[p.current+1].Type == COLON {
-				nodes = append(nodes, Lable{Name: t.Literal})
+				nodes = append(nodes, Label{Name: t.Literal})
 				p.current++
 			} else {
 				if fnCall.Name != "" {
@@ -257,6 +354,62 @@ func (p *Parser) parseScope() ([]Node, error) {
 			p.current++
 		case JMP:
 			if n, err := p.parseJmp(); err != nil {
+				return nil, err
+			} else {
+				nodes = append(nodes, n)
+			}
+			p.current++
+		case JE:
+			if n, err := p.parseJe(); err != nil {
+				return nil, err
+			} else {
+				nodes = append(nodes, n)
+			}
+			p.current++
+		case JG:
+			if n, err := p.parseJg(); err != nil {
+				return nil, err
+			} else {
+				nodes = append(nodes, n)
+			}
+			p.current++
+		case JGE:
+			if n, err := p.parseJge(); err != nil {
+				return nil, err
+			} else {
+				nodes = append(nodes, n)
+			}
+			p.current++
+		case JL:
+			if n, err := p.parseJl(); err != nil {
+				return nil, err
+			} else {
+				nodes = append(nodes, n)
+			}
+			p.current++
+		case JLE:
+			if n, err := p.parseJle(); err != nil {
+				return nil, err
+			} else {
+				nodes = append(nodes, n)
+			}
+			p.current++
+		case JNE:
+			if n, err := p.parseJne(); err != nil {
+				return nil, err
+			} else {
+				nodes = append(nodes, n)
+			}
+			p.current++
+		case JNZ:
+			if n, err := p.parseJnz(); err != nil {
+				return nil, err
+			} else {
+				nodes = append(nodes, n)
+			}
+			p.current++
+		case JZ:
+			if n, err := p.parseJz(); err != nil {
 				return nil, err
 			} else {
 				nodes = append(nodes, n)

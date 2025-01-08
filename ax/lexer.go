@@ -224,7 +224,15 @@ func lookupIdent(ident string) TokenType {
 		"use":   USE,
 		"fn":    FN,
 		"const": CONST,
+		"je":    JE,
+		"jg":    JG,
+		"jge":   JGE,
+		"jl":    JL,
+		"jle":   JLE,
 		"jmp":   JMP,
+		"jne":   JNE,
+		"jnz":   JNZ,
+		"jz":    JZ,
 	}
 	if tokType, ok := keywords[ident]; ok {
 		return tokType
