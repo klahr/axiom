@@ -39,7 +39,7 @@ func GenerateCCode(program *Program) CompilerInstructions {
 		case FunctionCall:
 			args := strconv.Itoa(len(n.Args))
 			if len(n.Args) > 0 {
-				args += ", " + strings.Join(n.Args, ", ")
+				args += ", (double)" + strings.Join(n.Args, ", (double)")
 			}
 			s := fmt.Sprintf("\t%s(%s);\n", strings.Replace(n.Name, ".", "_", 1), args)
 			sb.WriteString(s)

@@ -133,7 +133,7 @@ func (p *Parser) parseFn() (Node, error) {
 			break
 		} else if t.Type == IDENT {
 			fd.Parameters = append(fd.Parameters, Parameter{
-				Type: "long double",
+				Type: "double",
 				Name: t.Literal,
 			})
 		} else if t.Type == COMMA && t.Type != RPAREN {

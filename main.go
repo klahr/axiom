@@ -42,10 +42,10 @@ fn do_stuff() {
 
 fn main() {
 	// Coolers.
-	push 5.0
-	set_b
-	push 1
-	push 2
+	push_a 1 0 0 0
+	push_b 0 1 0 0
+	push_c 0 0 1 0
+	push_d 0 0 0 1
 	do_stuff
 	os.exit 1
 }
