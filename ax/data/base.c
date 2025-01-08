@@ -32,7 +32,7 @@ void ax_set_d(int n) {
 
 void ax_push(int n, ...) {
 	va_list args;
-	va_start(args, n);  
+	va_start(args, n);
 	for (int i = 0; i < n; ++i) {
 		ax_stack[*ax_stack_ptr] = va_arg(args, double);
 		*ax_stack_ptr += 1;

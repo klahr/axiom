@@ -129,26 +129,6 @@ fn main() {
 
 ### Simple examples
 Perform the addition of two numbers and output the result to the standard output (`stdout`). The contents of the stack are presented within parentheses. Each `main` function executes the same addition operation but employs distinct approaches.
-```
-// #1
-fn main() {
-	push 1 // (1)
-	push 2 // (1, 2)
-	add    // (3)
-	print  // ()
-}
-
-// #2
-fn add_two() {
-	add
-}
-
-fn main() {
-	push 1 2 // (1, 2)
-	add_two  // (3)
-	print    // ()
-}
-```
 
 #### Multiply element 0 and 2 of the stack
 ```
@@ -156,26 +136,27 @@ fn main() {
 	push 1 2 3 // (1, 2, 3)
 	rot        // (2, 3, 1)
 	mul        // (2, 3)
-	print      // (2)
+	print      // (2, 3)
 }
 ```
 
 #### Get length of 2D vector
+In this example we calculate the length of a 2D vector between the points (1, 2) and (3, 4).
 ```
-use os
+use std
 
 fn get_length() {
-	rot  // (1, 3, 4, 2)
-	sub  // (1, 3, 2)
-	dup  // (1, 3, 2, 2)
-	mul  // (1, 3, 4)
-	swap // (1, 4, 3)
-	rot  // (4, 3, 1)
-	sub  // (4, 2)
-	dup  // (4, 2, 2)
-	mul  // (4, 4)
-	add  // (8)
-	sqrt // (2.83)
+	rot      // (1, 3, 4, 2)
+	sub      // (1, 3, 2)
+	dup      // (1, 3, 2, 2)
+	mul      // (1, 3, 4)
+	swap     // (1, 4, 3)
+	rot      // (4, 3, 1)
+	sub      // (4, 2)
+	dup      // (4, 2, 2)
+	mul      // (4, 4)
+	add      // (8)
+	std.sqrt // (2.83)
 }
 
 fn main() {

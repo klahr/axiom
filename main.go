@@ -8,6 +8,7 @@ import (
 	"os/exec"
 
 	"git.sr.ht/~klahr/axiom/ax"
+	"git.sr.ht/~klahr/axiom/log"
 )
 
 func main() {
@@ -18,10 +19,15 @@ func main() {
 	flag.Parse()
 	args.Sources = flag.Args()
 
+	if len(args.Sources) == 0 {
+		log.FatalError("no input files")
+		os.Exit(1)
+	}
+
 	var tokens []ax.Token
 	input, err := os.ReadFile(args.Sources[0])
 	if err != nil {
-		fmt.Println(err)
+		log.FatalError(err.Error())
 		os.Exit(1)
 	}
 
@@ -73,7 +79,7 @@ func main() {
 			cmd.Stdout = os.Stdout
 			cmd.Stderr = os.Stderr
 			if err := cmd.Run(); err != nil {
-				fmt.Println("error running the compiled program:", err)
+				log.FatalError(err.Error())
 			}
 		}
 	}
