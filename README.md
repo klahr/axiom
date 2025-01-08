@@ -182,6 +182,27 @@ Function declaration.
 fn main() {}
 ```
 
+#### je, jg, jge, jl, jle, jmp, jnz, jz
+Jump instructions.
+| Keyword | Description              |
+| je      | Jump if equal            |
+| jg      | Jump if greater          |
+| jge     | Jump if greater or equal |
+| jl      | Jump if less             |
+| jle     | Jump if less or equal    |
+| jmp     | Jump                     |
+| jnz     | Jump if not zero         |
+| jz      | Jump if zero             |
+```
+fn main() {
+    push 1 1 // (1, 1)
+    je Exit
+
+Exit:
+    os.exit 0
+}
+```
+
 #### use
 Use this to import a module.
 ```
