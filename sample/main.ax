@@ -1,7 +1,0 @@
-use adder;
-
-fn main {
-	push (1, 2);
-	write;
-}
-

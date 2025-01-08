@@ -1,6 +1,0 @@
-package math
-
-fn sqrt() {
-	ffi::math_sqrt()
-}
-

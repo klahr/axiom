@@ -86,6 +86,22 @@ void ax_pop(int n) {
 	*ax_stack_ptr -= 1;
 }
 
+void sys_print(const char *str) {
+	while (*str) {
+		__asm__(
+			"movq $1, %%rax\n"
+			"movq $1, %%rdi\n"
+			"movq %0, %%rsi\n"
+			"movq $1, %%rdx\n"
+			"syscall"
+			:
+			: "r"(str)
+			: "rax", "rdi", "rsi", "rdx"
+		);
+		str++;
+	}
+}
+
 void ax_print(int n) {
 	for (int i = 0; i < AX_STACK_COUNT; i++) {
 		for (int j = 0; j < ax_stack_ptrs[i]; j++) {
@@ -124,3 +140,4 @@ void ax_div(int n) {
 	ax_stack[*ax_stack_ptr - 2] = a / b;
 	ax_pop(0);
 }
+
