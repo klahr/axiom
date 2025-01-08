@@ -231,6 +231,15 @@ fn main() {
 }
 ```
 
+#### dec
+Decrement the top value.
+```
+fn main() {
+	push 1 // (1)
+	dec    // (0)
+}
+```
+
 #### depth (not yet supported)
 Retrieves the depth of the stack.
 ```
@@ -266,16 +275,12 @@ fn main() {
 }
 ```
 
-#### if, else (not yet supported)
-Conditional.
+#### inc
+Increment the top value.
 ```
 fn main() {
-	push 1 2
-	if top[0] == 2 {
-		// Do something.
-	} else {
-		// Do something else.
-	}
+	push 1 // (1)
+	inc    // (2)
 }
 ```
 
