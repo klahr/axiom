@@ -9,36 +9,36 @@ int ax_stack_ptrs[AX_STACK_COUNT] = {0};
 long double* ax_stack = ax_stacks[0];
 int* ax_stack_ptr = ax_stack_ptrs;
 
-void set_a() {
+void set_a(int n) {
 	ax_stack = ax_stacks[0];
 	ax_stack_ptr = ax_stack_ptrs;
 }
 
-void set_b() {
+void set_b(int n) {
 	ax_stack = ax_stacks[1];
 	ax_stack_ptr = ax_stack_ptrs + 1;
 }
 
-void set_c() {
+void set_c(int n) {
 	ax_stack = ax_stacks[2];
 	ax_stack_ptr = ax_stack_ptrs + 2;
 }
 
-void set_d() {
+void set_d(int n) {
 	ax_stack = ax_stacks[3];
 	ax_stack_ptr = ax_stack_ptrs + 3;
 }
 
-void push(long double x) {
+void push(int n, long double x) {
 	ax_stack[*ax_stack_ptr] = x;
 	*ax_stack_ptr += 1;
 }
 
-void pop() {
+void pop(int n) {
 	*ax_stack_ptr -= 1;
 }
 
-void print() {
+void print(int n) {
 	for (int i = 0; i < AX_STACK_COUNT; i++) {
 		for (int j = 0; j < ax_stack_ptrs[i]; j++) {
 			printf("%Lf ", ax_stacks[i][j]);

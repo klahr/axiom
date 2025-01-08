@@ -1,5 +1,5 @@
 ffi::C #include <stdlib.h>
 
-fn exit(n) {
-	ffi::C exit((int)n);
+fn exit(status) {
+	ffi::C exit((int)status);
 }

@@ -37,13 +37,11 @@ func main() {
 
 fn do_stuff() {
 	set_a
-	pop
 	print
 }
 
 fn main() {
 	// Coolers.
-	push 9.0
 	push 5.0
 	set_b
 	push 1

@@ -3,6 +3,7 @@ package ax
 import (
 	_ "embed"
 	"fmt"
+	"strconv"
 	"strings"
 )
 
@@ -22,7 +23,7 @@ func GenerateCCode(program *Program) CompilerInstructions {
 	for _, node := range program.Body {
 		switch n := node.(type) {
 		case FunctionDeclaration:
-			var params string
+			params := "int n"
 			if len(n.Parameters) > 0 {
 				for p := range n.Parameters {
 					sp := fmt.Sprintf("%s %s", n.Parameters[p].Type, n.Parameters[p].Name)
@@ -32,17 +33,13 @@ func GenerateCCode(program *Program) CompilerInstructions {
 						params += sp
 					}
 				}
-			} else {
-				params = "void"
 			}
 			s := fmt.Sprintf("%s %s(%s)\n", n.ReturnType, strings.Replace(n.Name, ".", "_", 1), params)
 			sb.WriteString(s)
 		case FunctionCall:
-			var args string
+			args := strconv.Itoa(len(n.Args))
 			if len(n.Args) > 0 {
-				args = strings.Join(n.Args, ", ")
-			} else {
-				args = ""
+				args += ", " + strings.Join(n.Args, ", ")
 			}
 			s := fmt.Sprintf("\t%s(%s);\n", strings.Replace(n.Name, ".", "_", 1), args)
 			sb.WriteString(s)
