@@ -468,6 +468,8 @@ std.ceil
 std.cos
 std.exp
 std.floor
+std.hypot
+std.round
 std.sin
 std.tan
 ```
