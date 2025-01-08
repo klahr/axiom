@@ -433,6 +433,8 @@ fn main() {
 #### fn std.pow
 Calculates the power of.
 ```
+use std
+
 fn main() {
 	push 2 10 // (2, 10)
 	std.pow   // (1024)
@@ -442,6 +444,8 @@ fn main() {
 #### fn std.sq
 Square the topmost element.
 ```
+use std
+
 fn main() {
 	push 9 // (9)
 	std.sq // (81)
@@ -451,6 +455,8 @@ fn main() {
 #### fn std.sqrt
 Square root of the topmost element.
 ```
+use std
+
 fn main() {
 	push 9   // (9)
 	std.sqrt // (3)
