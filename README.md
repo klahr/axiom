@@ -17,7 +17,7 @@ use std
 
 // Write "6.28" (3.14 + 3.14) to stdout.
 fn main() {
-	push std.PI, std.PI
+	push std.PI std.PI
 	add
 	print
 }
@@ -279,7 +279,7 @@ fn main() {}
 Conditional.
 ```
 fn main() {
-	push (1, 2)
+	push 1 2
 	if top[0] == 2 {
 		// Do something.
 	} else {
@@ -420,8 +420,8 @@ fn main() {
 Calculates the power of.
 ```
 fn main() {
-	push 2, 10 // (2, 10)
-	std.pow    // (1024)
+	push 2 10 // (2, 10)
+	std.pow   // (1024)
 }
 ```
 
