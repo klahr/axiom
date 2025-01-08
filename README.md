@@ -419,14 +419,14 @@ fn main() {
 }
 ```
 
-#### fn std.log
+#### fn std.log10
 The base-10 logarithm.
 ```
 use std
 
 fn main() {
-	push 100 // (100)
-	std.log  // (2)
+	push 100   // (100)
+	std.log10  // (2)
 }
 ```
 
@@ -467,6 +467,7 @@ std.cbrt
 std.ceil
 std.cos
 std.exp
+std.exp2
 std.floor
 std.hypot
 std.round

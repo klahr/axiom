@@ -40,6 +40,11 @@ fn exp() {
 	::C ax_stack[*ax_stack_ptr - 1] = result;
 }
 
+fn exp2() {
+	::C double result = exp2(ax_stack[*ax_stack_ptr - 1]);
+	::C ax_stack[*ax_stack_ptr - 1] = result;
+}
+
 fn floor() {
 	::C double result = floor(ax_stack[*ax_stack_ptr - 1]);
 	::C ax_stack[*ax_stack_ptr - 1] = result;
@@ -71,8 +76,13 @@ fn ln() {
 	::C ax_stack[*ax_stack_ptr - 1] = result;
 }
 
-fn log() {
+fn log10() {
 	::C double result = log10(ax_stack[*ax_stack_ptr - 1]);
+	::C ax_stack[*ax_stack_ptr - 1] = result;
+}
+
+fn log2() {
+	::C double result = log2(ax_stack[*ax_stack_ptr - 1]);
 	::C ax_stack[*ax_stack_ptr - 1] = result;
 }
 

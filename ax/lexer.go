@@ -148,7 +148,11 @@ func (l *Lexer) readNumber() string {
 
 func (l *Lexer) readIdentifier() string {
 	start := l.position
-	for isLetter(l.ch) || l.ch == '.' {
+	if !isLetter(l.ch) {
+		return ""
+	}
+
+	for isLetter(l.ch) || isDigit(l.ch) || l.ch == '.' {
 		l.readChar()
 	}
 	return l.source[start:l.position]
@@ -245,7 +249,7 @@ func newToken(tokenType TokenType, ch byte) Token {
 }
 
 func isLetter(ch byte) bool {
-	return 'a' <= ch && ch <= 'z' || 'A' <= ch && ch <= 'Z' || ch == '_'
+	return ('a' <= ch && ch <= 'z') || ('A' <= ch && ch <= 'Z') || ch == '_'
 }
 
 func isDigit(ch byte) bool {
