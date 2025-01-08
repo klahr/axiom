@@ -178,3 +178,11 @@ void ax_abs(int n) {
 	ax_stack[*ax_stack_ptr - 1] = a < 0 ? -a : a;
 }
 
+void ax_inc(int n) {
+	ax_stack[*ax_stack_ptr - 1] += 1;
+}
+
+void ax_dec(int n) {
+	ax_stack[*ax_stack_ptr - 1] -= 1;
+}
+
