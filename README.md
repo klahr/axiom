@@ -183,16 +183,17 @@ fn main() {}
 ```
 
 #### je, jg, jge, jl, jle, jmp, jnz, jz
-Jump instructions.
+Jump instructions. Comparison is performed on the top two elements of the stack.
 | Keyword | Description              |
-| je      | Jump if equal            |
-| jg      | Jump if greater          |
-| jge     | Jump if greater or equal |
-| jl      | Jump if less             |
-| jle     | Jump if less or equal    |
-| jmp     | Jump                     |
-| jnz     | Jump if not zero         |
-| jz      | Jump if zero             |
+| ------- | ------------------------ |
+| `je`    | Jump if equal            |
+| `jg`    | Jump if greater          |
+| `jge`   | Jump if greater or equal |
+| `jl`    | Jump if less             |
+| `jle`   | Jump if less or equal    |
+| `jmp`   | Jump                     |
+| `jnz`   | Jump if not zero         |
+| `jz`    | Jump if zero             |
 ```
 fn main() {
     push 1 1 // (1, 1)
