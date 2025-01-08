@@ -316,15 +316,6 @@ fn main() {
 }
 ```
 
-#### pow (not yet supported)
-Calculates the power of `top[0]^top[1]`.
-```
-fn main() {
-	push (4, 3) // (4, 3)
-	pow         // (64)
-}
-```
-
 #### push
 Appends one or more values to the stack.
 ```
@@ -353,21 +344,12 @@ fn main() {
 	rot          // (1, 3, 4, 2)
 }
 ```
-#### rotd (not yet supported)
+#### rotd
 Rotates the six elements currently at the top of the stack.
 ```
 fn main() {
 	push 1 2 3 4 5 6 7 // (1, 2, 3, 4, 5, 6, 7)
 	rotd               // (1, 3, 4, 5, 6, 7, 2)
-}
-```
-
-#### sqrt
-Square root of the topmost element.
-```
-fn main() {
-	push 9 // (9)
-	sqrt   // (3)
 }
 ```
 
@@ -386,16 +368,6 @@ Exchange the positions of the two elements currently at the top of the stack.
 fn main() {
 	push 1 2 3 // (1, 2, 3)
 	swap       // (1, 3, 2)
-}
-```
-
-#### top (not yet supported)
-A reference to the top of the stack.
-```
-fn main() {
-	push 1 2 3  // (1, 2, 3)
-	push top[0] // (1, 2, 3, 3)
-	push top[2] // (1, 2, 3, 3, 2)
 }
 ```
 
@@ -422,7 +394,7 @@ fn main() {
 Axiom includes a standard library containing useful functions and constants.
 
 
-#### fn std.ln (not yet supported)
+#### fn std.ln
 The natural logarithm.
 ```
 use std
@@ -433,7 +405,7 @@ fn main() {
 }
 ```
 
-#### fn std.log (not yet supported)
+#### fn std.log
 The base-10 logarithm.
 ```
 use std
@@ -443,6 +415,34 @@ fn main() {
 	std.log  // (2)
 }
 ```
+
+#### fn std.pow
+Calculates the power of.
+```
+fn main() {
+	push 2, 10 // (2, 10)
+	std.pow    // (1024)
+}
+```
+
+#### fn std.sq
+Square the topmost element.
+```
+fn main() {
+	push 9 // (9)
+	std.sq // (81)
+}
+```
+
+#### fn std.sqrt
+Square root of the topmost element.
+```
+fn main() {
+	push 9   // (9)
+	std.sqrt // (3)
+}
+```
+
 
 #### More functions
 ```
