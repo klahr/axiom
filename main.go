@@ -4,7 +4,6 @@ import (
 	"flag"
 	"fmt"
 	"os"
-	"strings"
 
 	"git.sr.ht/~klahr/axiom/ax"
 )
@@ -68,6 +67,5 @@ fn main() {
 		ci := ax.GenerateCCode(&p)
 		fmt.Println(ci.Source)
 		os.WriteFile("out.c", []byte(ci.Source), 0644)
-		fmt.Printf("gcc %s -o %s\n", strings.Join(ci.CFlags, " "), args.Output)
 	}
 }

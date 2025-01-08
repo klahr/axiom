@@ -40,47 +40,45 @@ void push(int n, ...) {
 	va_end(args);
 }
 
-void push_a(int n, ...) {
-	set_a(0);
-	va_list args;
-	va_start(args, n);  
+void push_with_va_list(int n, va_list args) {
+	va_list args_copy;
+	va_copy(args_copy, args);  // Copy the va_list for safe usage
 	for (int i = 0; i < n; ++i) {
-		ax_stack[*ax_stack_ptr] = va_arg(args, double);
+		ax_stack[*ax_stack_ptr] = va_arg(args_copy, double);
 		*ax_stack_ptr += 1;
 	}
+	va_end(args_copy);  // Clean up the copied va_list
+}
+
+void push_a(int n, ...) {
+	va_list args;
+	va_start(args, n);
+	set_a(0);
+	push_with_va_list(n, args);
 	va_end(args);
 }
 
 void push_b(int n, ...) {
-	set_b(0);
 	va_list args;
-	va_start(args, n);  
-	for (int i = 0; i < n; ++i) {
-		ax_stack[*ax_stack_ptr] = va_arg(args, double);
-		*ax_stack_ptr += 1;
-	}
+	va_start(args, n);
+	set_b(0);
+	push_with_va_list(n, args);
 	va_end(args);
 }
 
 void push_c(int n, ...) {
-	set_c(0);
 	va_list args;
-	va_start(args, n);  
-	for (int i = 0; i < n; ++i) {
-		ax_stack[*ax_stack_ptr] = va_arg(args, double);
-		*ax_stack_ptr += 1;
-	}
+	va_start(args, n);
+	set_c(0);
+	push_with_va_list(n, args);
 	va_end(args);
 }
 
 void push_d(int n, ...) {
-	set_d(0);
 	va_list args;
-	va_start(args, n);  
-	for (int i = 0; i < n; ++i) {
-		ax_stack[*ax_stack_ptr] = va_arg(args, double);
-		*ax_stack_ptr += 1;
-	}
+	va_start(args, n);
+	set_d(0);
+	push_with_va_list(n, args);
 	va_end(args);
 }
 
