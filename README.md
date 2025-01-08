@@ -1,7 +1,5 @@
 # Axiom Programming Language
 
-> _**Notice:**_ Axiom is currently under development, and a compiler is not yet available.
-
 ## Table of Contents
 - [Description](#description)
 - [Introduction](#introduction)
