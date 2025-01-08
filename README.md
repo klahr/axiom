@@ -188,6 +188,15 @@ fn main() {
 ### Keywords
 The initial stack consists of the values (1, 2, 3, 4), with 4 being the top element. If applicable, the result after the operation of a keyword will be displayed.
 
+#### abs
+Absolute value of the topmost element.
+```
+fn main() {
+	push -1 // (-1)
+	abs     // (1)
+}
+```
+
 #### add
 Sum the two elements currently at the top of the stack and store the result at the top.
 ```
@@ -320,7 +329,7 @@ fn main() {
 Appends one or more values to the stack.
 ```
 fn main() {
-	push 1    // (1)
+	push 1   // (1)
 	push 2 3 // (1, 2, 3)
 }
 ```
@@ -336,7 +345,7 @@ fn main() {
 }
 ```
 
-#### rot (not yet supported)
+#### rot
 Rotates the three elements currently at the top of the stack.
 ```
 fn main() {
@@ -344,12 +353,12 @@ fn main() {
 	rot          // (1, 3, 4, 2)
 }
 ```
-#### rot2 (not yet supported)
+#### rotd (not yet supported)
 Rotates the six elements currently at the top of the stack.
 ```
 fn main() {
 	push 1 2 3 4 5 6 7 // (1, 2, 3, 4, 5, 6, 7)
-	rot2               // (1, 3, 4, 5, 6, 7, 2)
+	rotd               // (1, 3, 4, 5, 6, 7, 2)
 }
 ```
 
@@ -435,15 +444,14 @@ fn main() {
 }
 ```
 
-#### More functions (not yet added)
+#### More functions
 ```
-std.abs
 std.acos
 std.asin
 std.atan
 std.ceil
 std.cos
-std.exp
+std.exp (not yet supported)
 std.floor
 std.sin
 std.sqrt

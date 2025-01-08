@@ -86,22 +86,6 @@ void ax_pop(int n) {
 	*ax_stack_ptr -= 1;
 }
 
-void sys_print(const char *str) {
-	while (*str) {
-		__asm__(
-			"movq $1, %%rax\n"
-			"movq $1, %%rdi\n"
-			"movq %0, %%rsi\n"
-			"movq $1, %%rdx\n"
-			"syscall"
-			:
-			: "r"(str)
-			: "rax", "rdi", "rsi", "rdx"
-		);
-		str++;
-	}
-}
-
 void ax_print(int n) {
 	for (int i = 0; i < AX_STACK_COUNT; i++) {
 		for (int j = 0; j < ax_stack_ptrs[i]; j++) {
@@ -158,19 +142,39 @@ void ax_inv(int n) {
 	ax_stack[*ax_stack_ptr - 1] = 1 / ax_stack[*ax_stack_ptr - 1];
 }
 
+void ax_rot(int n) {
+	double a = ax_stack[*ax_stack_ptr - 3];
+	double b = ax_stack[*ax_stack_ptr - 2];
+	double c = ax_stack[*ax_stack_ptr - 1];
+	ax_stack[*ax_stack_ptr - 3] = b;
+	ax_stack[*ax_stack_ptr - 2] = c;
+	ax_stack[*ax_stack_ptr - 1] = a;
+}
+
+// TODO: Rename this function to ax_rot2
+void ax_rotd(int n) {
+	double a = ax_stack[*ax_stack_ptr - 6];
+	double b = ax_stack[*ax_stack_ptr - 5];
+	double c = ax_stack[*ax_stack_ptr - 4];
+	double d = ax_stack[*ax_stack_ptr - 3];
+	double e = ax_stack[*ax_stack_ptr - 2];
+	double f = ax_stack[*ax_stack_ptr - 1];
+	ax_stack[*ax_stack_ptr - 6] = b;
+	ax_stack[*ax_stack_ptr - 5] = c;
+	ax_stack[*ax_stack_ptr - 4] = d;
+	ax_stack[*ax_stack_ptr - 3] = e;
+	ax_stack[*ax_stack_ptr - 2] = f;
+	ax_stack[*ax_stack_ptr - 1] = a;
+}
+
 void ax_swap(int n) {
 	double temp = ax_stack[*ax_stack_ptr - 1];
 	ax_stack[*ax_stack_ptr - 1] = ax_stack[*ax_stack_ptr - 2];
 	ax_stack[*ax_stack_ptr - 2] = temp;
 }
 
-double sys_sqrt(double x) {
-	double result;
-	__asm__("fldl %1; fsqrt; fstpl %0" : "=m"(result) : "m"(x));
-	return result;
+void ax_abs(int n) {
+	double a = ax_stack[*ax_stack_ptr - 1];
+	ax_stack[*ax_stack_ptr - 1] = a < 0 ? -a : a;
 }
 
-void ax_sqrt(int n) {
-	double result = sys_sqrt(ax_stack[*ax_stack_ptr - 1]);
-	ax_stack[*ax_stack_ptr - 1] = result;
-}

@@ -1,0 +1,56 @@
+ffi::C #include <math.h>
+
+fn sqrt() {
+	ffi::C double result = sqrt(ax_stack[*ax_stack_ptr - 1]);
+	ffi::C ax_stack[*ax_stack_ptr - 1] = result;
+}
+
+fn acos() {
+	ffi::C double result = acos(ax_stack[*ax_stack_ptr - 1]);
+	ffi::C ax_stack[*ax_stack_ptr - 1] = result;
+}
+
+fn asin() {
+	ffi::C double result = acos(ax_stack[*ax_stack_ptr - 1]);
+	ffi::C ax_stack[*ax_stack_ptr - 1] = result;
+}
+
+fn atan() {
+	ffi::C double result = acos(ax_stack[*ax_stack_ptr - 1]);
+	ffi::C ax_stack[*ax_stack_ptr - 1] = result;
+}
+
+fn ceil() {
+	ffi::C double result = ceil(ax_stack[*ax_stack_ptr - 1]);
+	ffi::C ax_stack[*ax_stack_ptr - 1] = result;
+}
+
+fn cos() {
+	ffi::C double result = cos(ax_stack[*ax_stack_ptr - 1]);
+	ffi::C ax_stack[*ax_stack_ptr - 1] = result;
+}
+
+fn floor() {
+	ffi::C double result = floor(ax_stack[*ax_stack_ptr - 1]);
+	ffi::C ax_stack[*ax_stack_ptr - 1] = result;
+}
+
+fn sin() {
+	ffi::C double result = sin(ax_stack[*ax_stack_ptr - 1]);
+	ffi::C ax_stack[*ax_stack_ptr - 1] = result;
+}
+
+fn tan() {
+	ffi::C double result = tan(ax_stack[*ax_stack_ptr - 1]);
+	ffi::C ax_stack[*ax_stack_ptr - 1] = result;
+}
+
+fn ln() {
+	ffi::C double result = log(ax_stack[*ax_stack_ptr - 1]);
+	ffi::C ax_stack[*ax_stack_ptr - 1] = result;
+}
+
+fn log() {
+	ffi::C double result = log10(ax_stack[*ax_stack_ptr - 1]);
+	ffi::C ax_stack[*ax_stack_ptr - 1] = result;
+}

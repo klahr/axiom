@@ -18,61 +18,6 @@ func main() {
 	flag.Parse()
 	args.Sources = flag.Args()
 
-	/*for _, source := range args.Sources {
-		l := ax.NewLexer(source)
-		tokens := l.Tokenize()
-		for _, t := range tokens {
-			println(t.Type, t.Literal)
-		}
-	}*/
-
-	/*
-			input := `use std
-		use math
-
-		fn main() {
-			std.push 9.0
-			math.sqrt
-			std.print_st
-		}`
-	*/
-	/*
-			input := `use os
-		use vec
-
-		fn do_stuff() {
-			set_a
-			print
-		}
-
-		fn main() {
-			push 2 3
-			print
-			div
-			print
-			pop
-			push 9
-			sqrt
-			print
-			pop
-
-			push 3 4 0
-			vec.normalize
-			print
-			vec.pop
-
-			// Coolers.
-			push_a 1 0 0 0
-			push_b 0 1 0 0
-			push_c 0 0 1 0
-			push_d 0 0 0 1
-			do_stuff
-			d
-			os.exit 1
-		}
-		`
-	*/
-
 	var tokens []ax.Token
 	input, err := os.ReadFile(args.Sources[0])
 	if err != nil {
@@ -92,7 +37,7 @@ func main() {
 			fmt.Println(err)
 		}
 	} else {
-		fmt.Printf("%+v\n", p)
+		//fmt.Printf("%+v\n", p)
 		ci := ax.GenerateCCode(&p)
 		//fmt.Println(ci.Source)
 		os.WriteFile(".ax_generated.c", []byte(ci.Source), 0644)
@@ -105,7 +50,7 @@ func main() {
 			output = ".ax_run.out"
 		}
 
-		cmd := exec.Command("gcc", "-O3", "-fdiagnostics-format=json", ".ax_generated.c", "-o", output)
+		cmd := exec.Command("gcc", "-lm", "-O3", "-fdiagnostics-format=json", ".ax_generated.c", "-o", output)
 
 		var stdout, stderr bytes.Buffer
 		cmd.Stdout = &stdout
@@ -116,8 +61,9 @@ func main() {
 			return
 		}
 
-		// Print gcc's output
-		fmt.Println("gcc output:", stdout.String())
+		if stdout.Len() > 0 {
+			fmt.Println("gcc output:", stdout.String())
+		}
 
 		if args.Run {
 			if !args.SaveTemps {
