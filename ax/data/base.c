@@ -6,19 +6,9 @@
 
 double ax_stacks[AX_STACK_COUNT][AX_STACK_SIZE] = {0};
 int ax_stack_ptrs[AX_STACK_COUNT] = {0};
-int ax_flag_zero = 0;
 
 double* ax_stack = ax_stacks[0];
 int* ax_stack_ptr = ax_stack_ptrs;
-
-void ax_cmp(int n) {
-	double a = ax_stack[*ax_stack_ptr - 2];
-	double b = ax_stack[*ax_stack_ptr - 1];
-	ax_flag_zero = a == b;
-}
-
-void ax_jmp(int n, const char* lbl) {
-}
 
 void ax_set_a(int n) {
 	ax_stack = ax_stacks[0];

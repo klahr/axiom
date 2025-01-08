@@ -60,6 +60,12 @@ func GenerateCCode(program *Program) CompilerInstructions {
 		case Const:
 			s := fmt.Sprintf("\tconst double ax_%s = %s;\n", strings.Replace(n.Name, ".", "_", 1), n.Value)
 			sb.WriteString(s)
+		case Lable:
+			s := fmt.Sprintf("%s:;\n", n.Name)
+			sb.WriteString(s)
+		case Jump:
+			s := fmt.Sprintf("\tgoto %s;\n", n.Lable)
+			sb.WriteString(s)
 		}
 	}
 

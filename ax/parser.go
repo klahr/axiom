@@ -45,6 +45,14 @@ type FunctionCall struct {
 	Args []string
 }
 
+type Lable struct {
+	Name string
+}
+
+type Jump struct {
+	Lable string
+}
+
 type ScopeBegin struct {
 }
 
@@ -130,6 +138,17 @@ func (p *Parser) parseConst() (Node, error) {
 	return c, nil
 }
 
+func (p *Parser) parseJmp() (Node, error) {
+	p.current++
+	t := p.tokens[p.current]
+	if t.Type != IDENT {
+		return nil, fmt.Errorf("expected IDENT, got %s", t.Type)
+	}
+	return Jump{
+		Lable: t.Literal,
+	}, nil
+}
+
 func (p *Parser) parseUse() (Node, error) {
 	p.current++
 	t := p.tokens[p.current]
@@ -201,11 +220,16 @@ func (p *Parser) parseScope() ([]Node, error) {
 			nodes = append(nodes, ScopeEnd{})
 			return nodes, nil
 		case IDENT:
-			if fnCall.Name != "" {
-				fnCall.Args = append(fnCall.Args, "ax_"+strings.Replace(t.Literal, ".", "_", 1))
+			if p.tokens[p.current+1].Type == COLON {
+				nodes = append(nodes, Lable{Name: t.Literal})
+				p.current++
 			} else {
-				fnCall.Name = t.Literal
-				fnCall.Args = []string{}
+				if fnCall.Name != "" {
+					fnCall.Args = append(fnCall.Args, "ax_"+strings.Replace(t.Literal, ".", "_", 1))
+				} else {
+					fnCall.Name = t.Literal
+					fnCall.Args = []string{}
+				}
 			}
 			p.current++
 		case FLOAT:
@@ -226,6 +250,13 @@ func (p *Parser) parseScope() ([]Node, error) {
 			p.current++
 		case CONST:
 			if n, err := p.parseConst(); err != nil {
+				return nil, err
+			} else {
+				nodes = append(nodes, n)
+			}
+			p.current++
+		case JMP:
+			if n, err := p.parseJmp(); err != nil {
 				return nil, err
 			} else {
 				nodes = append(nodes, n)
