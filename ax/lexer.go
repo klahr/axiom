@@ -155,7 +155,7 @@ func (l *Lexer) readIdentifier() string {
 }
 
 func (l *Lexer) readInlineC() string {
-	for i := 0; i < len("ffi::C"); i++ {
+	for i := 0; i < len("::C"); i++ {
 		l.readChar()
 	}
 
@@ -175,7 +175,7 @@ func (l *Lexer) NextToken() Token {
 
 	l.skipWhitespace()
 
-	if l.ch == 'f' && l.peek() == 'f' && strings.HasPrefix(l.source[l.position:], "ffi::C") {
+	if l.ch == ':' && l.peek() == ':' && strings.HasPrefix(l.source[l.position:], "::C") {
 		literal := l.readInlineC()
 		return Token{Type: INLINE_C, Literal: literal}
 	}

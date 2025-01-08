@@ -165,6 +165,34 @@ fn main() {
 ```
 
 ### Keywords
+
+#### const
+The `const` keyword is employed for declaring constants.
+```
+const FOO = 2
+
+fn main() {
+	push FOO // (2)
+}
+```
+
+#### fn
+Function declaration.
+```
+fn main() {}
+```
+
+#### use
+Use this to import a module.
+```
+use std
+
+fn main() {
+	push std.PI
+}
+```
+
+### Language Functions
 The initial stack consists of the values (1, 2, 3, 4), with 4 being the top element. If applicable, the result after the operation of a keyword will be displayed.
 
 #### abs
@@ -203,16 +231,6 @@ fn main() {
 }
 ```
 
-#### const
-The `const` keyword is employed for declaring constants.
-```
-const FOO = 2
-
-fn main() {
-	push FOO // (2)
-}
-```
-
 #### depth (not yet supported)
 Retrieves the depth of the stack.
 ```
@@ -246,12 +264,6 @@ This is used to evaluate one-line expressions.
 fn main() {
 	eval 2 3 5 + + // (10)
 }
-```
-
-#### fn
-Function declaration.
-```
-fn main() {}
 ```
 
 #### if, else (not yet supported)
@@ -347,16 +359,6 @@ Exchange the positions of the two elements currently at the top of the stack.
 fn main() {
 	push 1 2 3 // (1, 2, 3)
 	swap       // (1, 3, 2)
-}
-```
-
-#### use
-Use this to import a module.
-```
-use std
-
-fn main() {
-	push std.PI
 }
 ```
 

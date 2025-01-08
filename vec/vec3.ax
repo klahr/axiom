@@ -1,12 +1,12 @@
 fn normalize() {
-	ffi::C double m = sys_sqrt(ax_stack[*ax_stack_ptr - 3]*ax_stack[*ax_stack_ptr - 3] + ax_stack[*ax_stack_ptr - 2]*ax_stack[*ax_stack_ptr - 2] + ax_stack[*ax_stack_ptr - 1]*ax_stack[*ax_stack_ptr - 1]);
-	ffi::C ax_stack[*ax_stack_ptr - 3] /= m;
-	ffi::C ax_stack[*ax_stack_ptr - 2] /= m;
-	ffi::C ax_stack[*ax_stack_ptr - 1] /= m;
+	::C double m = sys_sqrt(ax_stack[*ax_stack_ptr - 3]*ax_stack[*ax_stack_ptr - 3] + ax_stack[*ax_stack_ptr - 2]*ax_stack[*ax_stack_ptr - 2] + ax_stack[*ax_stack_ptr - 1]*ax_stack[*ax_stack_ptr - 1]);
+	::C ax_stack[*ax_stack_ptr - 3] /= m;
+	::C ax_stack[*ax_stack_ptr - 2] /= m;
+	::C ax_stack[*ax_stack_ptr - 1] /= m;
 }
 
 fn pop() {
-	ffi::C ax_pop(0);
-	ffi::C ax_pop(0);
-	ffi::C ax_pop(0);
+	::C ax_pop(0);
+	::C ax_pop(0);
+	::C ax_pop(0);
 }
