@@ -74,14 +74,27 @@ func main() {
 	*/
 
 	var tokens []ax.Token
-	input, err := os.ReadFile(args.Sources[0])
+	/*input, err := os.ReadFile(args.Sources[0])
 	if err != nil {
 		fmt.Println(err)
 		os.Exit(1)
 	}
+	*/
+	input := []byte(`use std
+use vec
+fn main() {
+const HELLO=23
+const YAY=43.3
+	push HELLO
+	push YAY
+	add
+	print
+}
+	`)
+
 	lexer := ax.NewLexer(string(input))
 	for t := lexer.NextToken(); t.Type != ax.EOF; t = lexer.NextToken() {
-		//fmt.Printf("%+v\n", t)
+		fmt.Printf("%+v\n", t)
 		tokens = append(tokens, t)
 	}
 
@@ -91,7 +104,7 @@ func main() {
 			fmt.Println(err)
 		}
 	} else {
-		//fmt.Printf("%+v\n", p)
+		fmt.Printf("%+v\n", p)
 		ci := ax.GenerateCCode(&p)
 		//fmt.Println(ci.Source)
 		os.WriteFile(".ax_generated.c", []byte(ci.Source), 0644)

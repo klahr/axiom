@@ -1,6 +1,9 @@
 package ax
 
-import "fmt"
+import (
+	"fmt"
+	"strings"
+)
 
 type Parser struct {
 	tokens  []Token
@@ -30,6 +33,11 @@ type FunctionDeclaration struct {
 
 type InlineC struct {
 	Code string
+}
+
+type Const struct {
+	Name  string
+	Value string
 }
 
 type FunctionCall struct {
@@ -87,12 +95,39 @@ func (p *Parser) Parse() (Program, []error) {
 			p.current++
 		case NEW_LINE:
 			p.current++
+		case CONST:
+			if n, err := p.parseConst(); err != nil {
+				errs = append(errs, err)
+			} else {
+				pgm.Body = append(pgm.Body, n)
+			}
+			p.current++
 		default:
 			errs = append(errs, fmt.Errorf("unexpected token %s", t.Type))
 			p.current++
 		}
 	}
 	return pgm, errs
+}
+
+func (p *Parser) parseConst() (Node, error) {
+	p.current++
+	t := p.tokens[p.current]
+	if t.Type != IDENT {
+		return nil, fmt.Errorf("expected IDENT, got %s", t.Type)
+	}
+	var c Const
+	c.Name = t.Literal
+	p.current++
+	if p.tokens[p.current].Type != EQUALS {
+		return nil, fmt.Errorf("expected EQUALS, got %s", p.tokens[p.current].Type)
+	}
+	p.current++
+	if p.tokens[p.current].Type != FLOAT {
+		return nil, fmt.Errorf("expected FLOAT, got %s", p.tokens[p.current].Type)
+	}
+	c.Value = p.tokens[p.current].Literal
+	return c, nil
 }
 
 func (p *Parser) parseUse() (Node, error) {
@@ -166,8 +201,12 @@ func (p *Parser) parseScope() ([]Node, error) {
 			nodes = append(nodes, ScopeEnd{})
 			return nodes, nil
 		case IDENT:
-			fnCall.Name = t.Literal
-			fnCall.Args = []string{}
+			if fnCall.Name != "" {
+				fnCall.Args = append(fnCall.Args, "ax_"+strings.Replace(t.Literal, ".", "_", 1))
+			} else {
+				fnCall.Name = t.Literal
+				fnCall.Args = []string{}
+			}
 			p.current++
 		case FLOAT:
 			fnCall.Args = append(fnCall.Args, t.Literal)
@@ -183,6 +222,13 @@ func (p *Parser) parseScope() ([]Node, error) {
 			if fnCall.Name != "" {
 				nodes = append(nodes, fnCall)
 				fnCall = FunctionCall{}
+			}
+			p.current++
+		case CONST:
+			if n, err := p.parseConst(); err != nil {
+				return nil, err
+			} else {
+				nodes = append(nodes, n)
 			}
 			p.current++
 		default:

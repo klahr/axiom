@@ -78,15 +78,27 @@ func (l *Lexer) preProcess(s string) string {
 }
 
 func (l *Lexer) namespace(n, s string) string {
-	regex := regexp.MustCompile(`fn (\w+)\(`)
-	output := regex.ReplaceAllStringFunc(s, func(match string) string {
-		submatches := regex.FindStringSubmatch(match)
+	fnRegex := regexp.MustCompile(`fn (\w+)\(`)
+	constRegex := regexp.MustCompile(`const (\w+)\s*=`)
+
+	output := fnRegex.ReplaceAllStringFunc(s, func(match string) string {
+		submatches := fnRegex.FindStringSubmatch(match)
 		if len(submatches) > 1 {
 			functionName := submatches[1]
 			return fmt.Sprintf("fn %s.%s(", n, functionName)
 		}
 		return match
 	})
+
+	output = constRegex.ReplaceAllStringFunc(output, func(match string) string {
+		submatches := constRegex.FindStringSubmatch(match)
+		if len(submatches) > 1 {
+			constName := submatches[1]
+			return fmt.Sprintf("const %s.%s =", n, constName)
+		}
+		return match
+	})
+
 	return output
 }
 
@@ -185,6 +197,8 @@ func (l *Lexer) NextToken() Token {
 		tok = newToken(COLON, l.ch)
 	case '\n':
 		tok = newToken(NEW_LINE, l.ch)
+	case '=':
+		tok = newToken(EQUALS, l.ch)
 	case 0:
 		tok.Literal = ""
 		tok.Type = EOF
@@ -207,8 +221,9 @@ func (l *Lexer) NextToken() Token {
 
 func lookupIdent(ident string) TokenType {
 	keywords := map[string]TokenType{
-		"use": USE,
-		"fn":  FN,
+		"use":   USE,
+		"fn":    FN,
+		"const": CONST,
 	}
 	if tokType, ok := keywords[ident]; ok {
 		return tokType

@@ -16,18 +16,10 @@ Axiom is a native x86_64 stack-based programming language designed for solving m
 use std
 
 // Write "6.28" (3.14 + 3.14) to stdout.
-fn main {
-	push (std::pi, std::pi)
+fn main() {
+	push std.PI, std.PI
 	add
-	write
-}
-```
-### Hello World!
-```
-use std
-
-fn main {
-    std::print "hello, world!\n"
+	print
 }
 ```
 
@@ -36,9 +28,8 @@ Axiom exclusively employs a singular data type—64-bit float. Additionally, it 
 
 ### Compile And Run
 ```
-$ axiom -o hello-tau main.ax
-$ ./hello-tau
-6.28
+$ axiom -run samples/hello-tau.ax
+6.283185
 ```
 ### Breaking Down Hello Tau
 ```
@@ -47,14 +38,14 @@ use std
 This statement imports the modules that are necessary for our use. In this instance, we utilize the `std` module.
 
 ```
-fn main
+fn main()
 ```
 This serves as the entry point for our program and must exist in all executables.
 
 ```
-push (std::pi, std::pi)
+push std.PI std.PI
 ```
-Values enclosed within parentheses are pushed onto the stack, resulting in an increase in its depth to two in this case.
+Values are pushed onto the stack, resulting in an increase in its depth to two in this case.
 
 ```
 add
@@ -62,18 +53,18 @@ add
 Performs addition on the two topmost values that have been pushed onto the stack. The result will be placed at the top of the stack. Prior to the operation, the stack contains (3.14, 3.14), and following the addition operation, it will contain (6.28).
 
 ```
-write
+print
 ```
-This writes the `top` value of the stack to `stdout`.
+This writes the top value of the stack to `stdout`.
 
 ### Funtion Calls
 ```
-fn duplicate_top {
-	push (top[0])
+fn duplicate_top() {
+	dup
 }
 
-fn main {
-	push (1)      // (1)
+fn main() {
+	push 1        // (1)
 	duplicate_top // (1, 1)
 }
 ```
@@ -82,8 +73,8 @@ This code initiates a function call that takes the top value from the stack and 
 ### Comments
 Comments in the code are denoted by `//`. It's important to note that multi-line comments are not supported.
 ```
-fn main {
-	push (1, 2, 3) // Pushes 1, 2 and 3 onto the stack.
+fn main() {
+	push 1 2 3 // Pushes 1, 2 and 3 onto the stack.
 }
 ```
 
@@ -97,41 +88,41 @@ Modules are searched for in the `root` folder of the project as well as in the `
 ```
 ```
 // hello/seven.ax
-pub const seven = 7
+const SEVEN = 7
 ```
 ```
 // main.ax
 use hello
 
-fn main {
-	push (hello::seven)
-	write
+fn main() {
+	push hello.SEVEN
+	print
 }
 ```
 ```
-$ axiom -o seven -lhello main.ax
-$ ./seven
-7
+$ axiom -run main.ax
+7.0
 ```
 
-### Conditionals
+### Conditionals (not yet supported)
 ```
-fn main {
-	push (1)     // (1)
+fn main() {
+	push 1     // (1)
 	if top[0] == 1 {
-		push (2) // (1, 2)
+		push 2 // (1, 2)
 	} else {
-		push (3) // (1, 3)
+		push 3 // (1, 3)
 	}
 }
 ```
 
-### Loops
+### Loops (not yet supported)
+
 This section is pretty much a placeholder.
 ```
-fn main {
+fn main() {
 	for i = range 0..9 {
-		push (i)
+		push i
 	} // (0, 1, 2, 3, 4, 5, 6, 7, 8, 9)
 }
 ```
@@ -140,45 +131,32 @@ fn main {
 Perform the addition of two numbers and output the result to the standard output (`stdout`). The contents of the stack are presented within parentheses. Each `main` function executes the same addition operation but employs distinct approaches.
 ```
 // #1
-fn main {
-	push (1) // (1)
-	push (2) // (1, 2)
-	add      // (3)
-	write    // ()
+fn main() {
+	push 1 // (1)
+	push 2 // (1, 2)
+	add    // (3)
+	print  // ()
 }
 
 // #2
-fn main {
-	eval 1 2 + // (3)
-	write      // ()
-}
-
-// #3
-fn add_two {
+fn add_two() {
 	add
 }
 
-// #3.1
-fn main {
-	push (1, 2) // (1, 2)
-	add_two     // (3)
-	write       // ()
-}
-
-// #3.2
-fn main {
-	add_two (1, 2) // (3)
-	write          // ()
+fn main() {
+	push 1 2 // (1, 2)
+	add_two  // (3)
+	print    // ()
 }
 ```
 
 #### Multiply element 0 and 2 of the stack
 ```
-fn main {
-	push (1, 2, 3) // (1, 2, 3)
-	rot            // (2, 3, 1)
-	mul            // (2, 3)
-	write          // (2)
+fn main() {
+	push 1 2 3 // (1, 2, 3)
+	rot        // (2, 3, 1)
+	mul        // (2, 3)
+	print      // (2)
 }
 ```
 
@@ -186,7 +164,7 @@ fn main {
 ```
 use os
 
-fn get_length {
+fn get_length() {
 	rot  // (1, 3, 4, 2)
 	sub  // (1, 3, 2)
 	dup  // (1, 3, 2, 2)
@@ -200,11 +178,10 @@ fn get_length {
 	sqrt // (2.83)
 }
 
-fn main {
-	get_length (1, 2, 3, 4) // (2.83)
-	if depth != 1 {
-		os::exit (1)
-	}
+fn main() {
+	push 1 2 3 4 // (1, 2, 3, 4)
+	get_length   // (2.83)
+	print
 }
 ```
 
@@ -214,81 +191,71 @@ The initial stack consists of the values (1, 2, 3, 4), with 4 being the top elem
 #### add
 Sum the two elements currently at the top of the stack and store the result at the top.
 ```
-fn main {
-	push (1, 2) // (1, 2)
-	add         // (3)
-}
-```
-
-#### asm
-Inline assembly code.
-```
-fn main {
-	asm {
-		movsd xmm0, qword 1.0
-	}
+fn main() {
+	push 1 2 // (1, 2)
+	add      // (3)
 }
 ```
 
 #### chs
 Change sign of the topmost element.
 ```
-fn main {
-	push (1, 2) // (1, 2)
-	chs         // (1, -2)
+fn main() {
+	push 1 2 // (1, 2)
+	chs      // (1, -2)
 }
 ```
 
 #### clear
 Clears the stack
 ```
-fn main {
-	push (1, 2, 3) // (1, 2, 3)
-	clear          // ()
+fn main() {
+	push 1 2 3 // (1, 2, 3)
+	clear      // ()
 }
 ```
 
 #### const
 The `const` keyword is employed for declaring constants.
 ```
-const foo = 2
+const FOO = 2
 
-fn main {
-	push (foo) // (2)
+fn main() {
+	push FOO // (2)
 }
 ```
 
-#### depth
+#### depth (not yet supported)
 Retrieves the depth of the stack.
 ```
-fn main {
-	push (1, 1, 1) // (1, 1, 1)
-	push (depth)   // (1, 1, 1, 3)
+fn main() {
+	push 1 1 1 // (1, 1, 1)
+	push depth // (1, 1, 1, 3)
 }
 ```
 
 #### div
 Divides the two elements currently at the top of the stack and stores the result at the top.
 ```
-fn main {
-	push (8, 4) // (8, 4)
-	div         // (2)
+fn main() {
+	push 8 4 // (8, 4)
+	div      // (2)
 }
 ```
 
 #### dup
 Duplicates the topmost element of the stack.
 ```
-fn main {
-	push (1) // (1)
-	dup      // (1, 1)
+fn main() {
+	push 1 // (1)
+	dup    // (1, 1)
 }
 ```
 
-#### eval
+#### eval (not yet supported)
 This is used to evaluate one-line expressions.
 ```
-fn main {
+fn main() {
 	eval 2 3 5 + + // (10)
 }
 ```
@@ -296,10 +263,10 @@ fn main {
 #### fn
 Function declaration.
 ```
-fn main {}
+fn main() {}
 ```
 
-#### if, else
+#### if, else (not yet supported)
 Conditional.
 ```
 fn main() {
@@ -315,126 +282,111 @@ fn main() {
 #### inv
 Inverse the top value.
 ```
-fn main {
-	push (4) // (4)
-	inv      // (0.25)
+fn main() {
+	push 4 // (4)
+	inv    // (0.25)
 }
 ```
 
 #### mul
 Multiplies the two elements currently at the top of the stack and stores the result at the top.
 ```
-fn main {
-	push (8, 4) // (8, 4)
-	mul         // (32)
+fn main() {
+	push 8 4 // (8, 4)
+	mul      // (32)
 }
 ```
 
 #### pop
 Removes the element at the top of the stack.
 ```
-fn main {
-	push (1, 2) // (1, 2)
-	pop         // (1)
-	pop         // ()
+fn main() {
+	push 1 2 // (1, 2)
+	pop      // (1)
+	pop      // ()
 }
 ```
 
-#### pow
+#### pow (not yet supported)
 Calculates the power of `top[0]^top[1]`.
 ```
-fn main {
+fn main() {
 	push (4, 3) // (4, 3)
 	pow         // (64)
-}
-```
-
-#### pub
-This is used to declare a function or constant as public within a module. When marked as public, it becomes accessible to other modules.
-```
-// hello/constants.ax
-pub const pi = 3.14
-```
-```
-// main.ax
-use hello
-
-fn main {
-	push (hello::pi) // (3.14)
 }
 ```
 
 #### push
 Appends one or more values to the stack.
 ```
-fn main {
-	push (1)    // (1)
-	push (2, 3) // (1, 2, 3)
+fn main() {
+	push 1    // (1)
+	push 2 3 // (1, 2, 3)
 }
 ```
 
-#### read
+#### read (not yet supported)
 Read a value from standard input (`stdin`).
 ```
 $ echo "100 200" | ./hello
 ```
 ```
-fn main {
+fn main() {
 	read // (100, 200)
 }
 ```
 
-#### rot
+#### rot (not yet supported)
 Rotates the three elements currently at the top of the stack.
 ```
-fn main {
-	push (1, 2, 3, 4) // (1, 2, 3, 4)
-	rot               // (1, 3, 4, 2)
+fn main() {
+	push 1 2 3 4 // (1, 2, 3, 4)
+	rot          // (1, 3, 4, 2)
 }
 ```
-#### rot2
+#### rot2 (not yet supported)
 Rotates the six elements currently at the top of the stack.
 ```
-fn main {
-	push (1, 2, 3, 4, 5, 6, 7) // (1, 2, 3, 4, 5, 6, 7)
-	rot2                       // (1, 3, 4, 5, 6, 7, 2)
+fn main() {
+	push 1 2 3 4 5 6 7 // (1, 2, 3, 4, 5, 6, 7)
+	rot2               // (1, 3, 4, 5, 6, 7, 2)
 }
 ```
 
 #### sqrt
 Square root of the topmost element.
 ```
-fn main {
-	push (9) // (9)
-	sqrt     // (3)
+fn main() {
+	push 9 // (9)
+	sqrt   // (3)
 }
 ```
 
 #### sub
 Subtracts the two elements currently at the top of the stack and stores the result at the top.
 ```
-fn main {
-	push (8, 5) // (8, 5)
-	sub         // (3)
+fn main() {
+	push 8 5 // (8, 5)
+	sub      // (3)
 }
 ```
 
 #### swap
 Exchange the positions of the two elements currently at the top of the stack.
 ```
-fn main {
-	push (1, 2, 3) // (1, 2, 3)
-	swap           // (1, 3, 2)
+fn main() {
+	push 1 2 3 // (1, 2, 3)
+	swap       // (1, 3, 2)
 }
 ```
 
-#### top
+#### top (not yet supported)
 A reference to the top of the stack.
 ```
-fn main {
-	push (1, 2, 3) // (1, 2, 3)
-	push (top[0])  // (1, 2, 3, 3)
-	push (top[2])  // (1, 2, 3, 3, 2)
+fn main() {
+	push 1 2 3  // (1, 2, 3)
+	push top[0] // (1, 2, 3, 3)
+	push top[2] // (1, 2, 3, 3, 2)
 }
 ```
 
@@ -443,77 +395,66 @@ Use this to import a module.
 ```
 use std
 
-fn main {
-	push (std::pi)
+fn main() {
+	push std.PI
 }
 ```
 
-#### write
-Writes the topmost element of the stack to standard output (`stdout`) and pops the stack.
+#### print
+Prints all stacks to `stdout`.
 ```
-fn main {
-	push (3) // (3)
-	write    // ()
+fn main() {
+	push 3 // (3)
+	print  // (3)
 }
-```
-
-### Operators
-```
-+
--
-/
-*
-{}
-[]
-::
-==
 ```
 
 ### Standard Library
 Axiom includes a standard library containing useful functions and constants.
 
 
-#### fn std::ln
+#### fn std.ln (not yet supported)
 The natural logarithm.
 ```
 use std
 
-fn main {
-	push (1) // (1)
-	std::ln  // (0)
+fn main() {
+	push 1 // (1)
+	std.ln // (0)
 }
 ```
 
-#### fn std::log
+#### fn std.log (not yet supported)
 The base-10 logarithm.
 ```
 use std
 
-fn main {
-	push (100) // (100)
-	std::log   // (2)
+fn main() {
+	push 100 // (100)
+	std.log  // (2)
 }
 ```
 
-#### More functions
+#### More functions (not yet added)
 ```
-std::abs
-std::acos
-std::asin
-std::atan
-std::ceil
-std::cos
-std::exp
-std::floor
-std::sin
-std::tan
+std.abs
+std.acos
+std.asin
+std.atan
+std.ceil
+std.cos
+std.exp
+std.floor
+std.sin
+std.sqrt
+std.tan
 ```
 
 #### constants
 ```
-std::e
-std::pi
-std::tau
+std.E
+std.PI
+std.TAU
 ```
 
 ## Maintainers

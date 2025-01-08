@@ -141,6 +141,29 @@ void ax_div(int n) {
 	ax_pop(0);
 }
 
+void ax_chs(int n) {
+	ax_stack[*ax_stack_ptr - 1] = -ax_stack[*ax_stack_ptr - 1];
+}
+
+void ax_dup(int n) {
+	ax_stack[*ax_stack_ptr] = ax_stack[*ax_stack_ptr - 1];
+	*ax_stack_ptr += 1;
+}
+
+void ax_clear(int n) {
+	*ax_stack_ptr = 0;
+}
+
+void ax_inv(int n) {
+	ax_stack[*ax_stack_ptr - 1] = 1 / ax_stack[*ax_stack_ptr - 1];
+}
+
+void ax_swap(int n) {
+	double temp = ax_stack[*ax_stack_ptr - 1];
+	ax_stack[*ax_stack_ptr - 1] = ax_stack[*ax_stack_ptr - 2];
+	ax_stack[*ax_stack_ptr - 2] = temp;
+}
+
 double sys_sqrt(double x) {
 	double result;
 	__asm__("fldl %1; fsqrt; fstpl %0" : "=m"(result) : "m"(x));

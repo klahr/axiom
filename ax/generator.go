@@ -57,6 +57,9 @@ func GenerateCCode(program *Program) CompilerInstructions {
 		case InlineC:
 			s := fmt.Sprintf("\t%s\n", n.Code)
 			sb.WriteString(s)
+		case Const:
+			s := fmt.Sprintf("\tconst double ax_%s = %s;\n", strings.Replace(n.Name, ".", "_", 1), n.Value)
+			sb.WriteString(s)
 		}
 	}
 

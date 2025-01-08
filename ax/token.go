@@ -5,8 +5,10 @@ type TokenType string
 const (
 	COLON    TokenType = ":"
 	COMMA    TokenType = ","
+	CONST    TokenType = "CONST"
 	DOT      TokenType = "."
 	EOF      TokenType = "EOF"
+	EQUALS   TokenType = "="
 	FLOAT    TokenType = "FLOAT"
 	FN       TokenType = "FN"
 	IDENT    TokenType = "IDENT"
