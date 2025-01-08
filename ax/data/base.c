@@ -141,3 +141,13 @@ void ax_div(int n) {
 	ax_pop(0);
 }
 
+double sys_sqrt(double x) {
+	double result;
+	__asm__("fldl %1; fsqrt; fstpl %0" : "=m"(result) : "m"(x));
+	return result;
+}
+
+void ax_sqrt(int n) {
+	double result = sys_sqrt(ax_stack[*ax_stack_ptr - 1]);
+	ax_stack[*ax_stack_ptr - 1] = result;
+}

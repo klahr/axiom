@@ -33,6 +33,7 @@ func main() {
 		}`
 	*/
 	input := `use os
+use vec
 
 fn do_stuff() {
 	set_a
@@ -45,6 +46,15 @@ fn main() {
 	div
 	print
 	pop
+	push 9
+	sqrt
+	print
+	pop
+
+	push 3 4 0
+	vec.normalize
+	print
+	vec.pop
 
 	// Coolers.
 	push_a 1 0 0 0
