@@ -134,6 +134,18 @@ func (l *Lexer) skipWhitespace() {
 
 func (l *Lexer) readNumber() string {
 	start := l.position
+
+	if l.ch == '-' {
+		l.readChar() // Move past the '-'
+		if !isDigit(l.ch) && l.ch != '.' {
+			// If not followed by a digit or a '.', it's not a number
+			l.position = start
+			l.readPosition = start + 1
+			l.ch = '-'
+			return ""
+		}
+	}
+
 	for isDigit(l.ch) {
 		l.readChar()
 	}
@@ -203,6 +215,12 @@ func (l *Lexer) NextToken() Token {
 		tok = newToken(NEW_LINE, l.ch)
 	case '=':
 		tok = newToken(EQUALS, l.ch)
+	case '-':
+		if isDigit(l.peek()) || l.peek() == '.' {
+			literal := l.readNumber()
+			return Token{Type: FLOAT, Literal: literal}
+		}
+		tok = newToken(DASH, l.ch)
 	case 0:
 		tok.Literal = ""
 		tok.Type = EOF

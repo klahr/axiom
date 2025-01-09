@@ -6,6 +6,7 @@ const (
 	COLON    TokenType = ":"
 	COMMA    TokenType = ","
 	CONST    TokenType = "CONST"
+	DASH     TokenType = "-"
 	DOT      TokenType = "."
 	EOF      TokenType = "EOF"
 	EQUALS   TokenType = "="

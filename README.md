@@ -151,11 +151,33 @@ In this example we multiply two 2x2 matrices.
 use math
 
 fn main() {
+	// Matrix A
 	push 1 2 3 4 // (1, 2, 3, 4)
+
+	// Matrix B
 	push 2 0 1 3 // (1, 2, 3, 4, 2, 0, 1, 3)
+
 	math.mul2m2m // (4, 6, 10, 12)
 }
+```
 
+#### Rotate a point
+In this example we rotate a point (1, 0, 0, 1) by 90 degrees.
+```
+use math
+
+fn main() {
+	// Rotation matrix
+	push 0 -1 0 0 // (0, -1, 0, 0)
+	push 1  0 0 0 // (0, -1, 0, 0, 1, 0, 0, 0)
+	push 0  0 1 0 // (0, -1, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0)
+	push 0  0 0 1 // (0, -1, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1)
+
+	// Point to rotate
+	push 1 0 0 1 // (0, -1, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 1, 0, 0, 1)
+
+	math.mul4m4v // (0, 1, 0, 1)
+}
 ```
 
 ### Keywords

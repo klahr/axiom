@@ -70,3 +70,37 @@ fn mul4m4m() {
 	::C ax_push(1, c43);
 	::C ax_push(1, c44);
 }
+
+fn mul4m4v() {
+	::C double v4 = ax_stack[--*ax_stack_ptr];
+	::C double v3 = ax_stack[--*ax_stack_ptr];
+	::C double v2 = ax_stack[--*ax_stack_ptr];
+	::C double v1 = ax_stack[--*ax_stack_ptr];
+
+	::C double r44 = ax_stack[--*ax_stack_ptr];
+	::C double r43 = ax_stack[--*ax_stack_ptr];
+	::C double r42 = ax_stack[--*ax_stack_ptr];
+	::C double r41 = ax_stack[--*ax_stack_ptr];
+	::C double r34 = ax_stack[--*ax_stack_ptr];
+	::C double r33 = ax_stack[--*ax_stack_ptr];
+	::C double r32 = ax_stack[--*ax_stack_ptr];
+	::C double r31 = ax_stack[--*ax_stack_ptr];
+	::C double r24 = ax_stack[--*ax_stack_ptr];
+	::C double r23 = ax_stack[--*ax_stack_ptr];
+	::C double r22 = ax_stack[--*ax_stack_ptr];
+	::C double r21 = ax_stack[--*ax_stack_ptr];
+	::C double r14 = ax_stack[--*ax_stack_ptr];
+	::C double r13 = ax_stack[--*ax_stack_ptr];
+	::C double r12 = ax_stack[--*ax_stack_ptr];
+	::C double r11 = ax_stack[--*ax_stack_ptr];
+
+	::C double res1 = r11 * v1 + r12 * v2 + r13 * v3 + r14 * v4;
+	::C double res2 = r21 * v1 + r22 * v2 + r23 * v3 + r24 * v4;
+	::C double res3 = r31 * v1 + r32 * v2 + r33 * v3 + r34 * v4;
+	::C double res4 = r41 * v1 + r42 * v2 + r43 * v3 + r44 * v4;
+
+	::C ax_push(1, res1);
+	::C ax_push(1, res2);
+	::C ax_push(1, res3);
+	::C ax_push(1, res4);
+}
