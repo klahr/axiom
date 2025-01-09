@@ -1,0 +1,21 @@
+fn mul2m2m() {
+	::C double b22 = ax_stack[--*ax_stack_ptr];
+	::C double b21 = ax_stack[--*ax_stack_ptr];
+	::C double b12 = ax_stack[--*ax_stack_ptr];
+	::C double b11 = ax_stack[--*ax_stack_ptr];
+
+	::C double a22 = ax_stack[--*ax_stack_ptr];
+	::C double a21 = ax_stack[--*ax_stack_ptr];
+	::C double a12 = ax_stack[--*ax_stack_ptr];
+	::C double a11 = ax_stack[--*ax_stack_ptr];
+
+	::C double c11 = a11 * b11 + a12 * b21;
+	::C double c12 = a11 * b12 + a12 * b22;
+	::C double c21 = a21 * b11 + a22 * b21;
+	::C double c22 = a21 * b12 + a22 * b22;
+
+	::C ax_push(1, c11);
+	::C ax_push(1, c12);
+	::C ax_push(1, c21);
+	::C ax_push(1, c22);
+}

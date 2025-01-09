@@ -1,0 +1,72 @@
+fn mul4m4m() {
+	::C double b44 = ax_stack[--*ax_stack_ptr];
+	::C double b43 = ax_stack[--*ax_stack_ptr];
+	::C double b42 = ax_stack[--*ax_stack_ptr];
+	::C double b41 = ax_stack[--*ax_stack_ptr];
+	::C double b34 = ax_stack[--*ax_stack_ptr];
+	::C double b33 = ax_stack[--*ax_stack_ptr];
+	::C double b32 = ax_stack[--*ax_stack_ptr];
+	::C double b31 = ax_stack[--*ax_stack_ptr];
+	::C double b24 = ax_stack[--*ax_stack_ptr];
+	::C double b23 = ax_stack[--*ax_stack_ptr];
+	::C double b22 = ax_stack[--*ax_stack_ptr];
+	::C double b21 = ax_stack[--*ax_stack_ptr];
+	::C double b14 = ax_stack[--*ax_stack_ptr];
+	::C double b13 = ax_stack[--*ax_stack_ptr];
+	::C double b12 = ax_stack[--*ax_stack_ptr];
+	::C double b11 = ax_stack[--*ax_stack_ptr];
+
+	::C double a44 = ax_stack[--*ax_stack_ptr];
+	::C double a43 = ax_stack[--*ax_stack_ptr];
+	::C double a42 = ax_stack[--*ax_stack_ptr];
+	::C double a41 = ax_stack[--*ax_stack_ptr];
+	::C double a34 = ax_stack[--*ax_stack_ptr];
+	::C double a33 = ax_stack[--*ax_stack_ptr];
+	::C double a32 = ax_stack[--*ax_stack_ptr];
+	::C double a31 = ax_stack[--*ax_stack_ptr];
+	::C double a24 = ax_stack[--*ax_stack_ptr];
+	::C double a23 = ax_stack[--*ax_stack_ptr];
+	::C double a22 = ax_stack[--*ax_stack_ptr];
+	::C double a21 = ax_stack[--*ax_stack_ptr];
+	::C double a14 = ax_stack[--*ax_stack_ptr];
+	::C double a13 = ax_stack[--*ax_stack_ptr];
+	::C double a12 = ax_stack[--*ax_stack_ptr];
+	::C double a11 = ax_stack[--*ax_stack_ptr];
+
+	::C double c11 = a11 * b11 + a12 * b21 + a13 * b31 + a14 * b41;
+	::C double c12 = a11 * b12 + a12 * b22 + a13 * b32 + a14 * b42;
+	::C double c13 = a11 * b13 + a12 * b23 + a13 * b33 + a14 * b43;
+	::C double c14 = a11 * b14 + a12 * b24 + a13 * b34 + a14 * b44;
+
+	::C double c21 = a21 * b11 + a22 * b21 + a23 * b31 + a24 * b41;
+	::C double c22 = a21 * b12 + a22 * b22 + a23 * b32 + a24 * b42;
+	::C double c23 = a21 * b13 + a22 * b23 + a23 * b33 + a24 * b43;
+	::C double c24 = a21 * b14 + a22 * b24 + a23 * b34 + a24 * b44;
+
+	::C double c31 = a31 * b11 + a32 * b21 + a33 * b31 + a34 * b41;
+	::C double c32 = a31 * b12 + a32 * b22 + a33 * b32 + a34 * b42;
+	::C double c33 = a31 * b13 + a32 * b23 + a33 * b33 + a34 * b43;
+	::C double c34 = a31 * b14 + a32 * b24 + a33 * b34 + a34 * b44;
+
+	::C double c41 = a41 * b11 + a42 * b21 + a43 * b31 + a44 * b41;
+	::C double c42 = a41 * b12 + a42 * b22 + a43 * b32 + a44 * b42;
+	::C double c43 = a41 * b13 + a42 * b23 + a43 * b33 + a44 * b43;
+	::C double c44 = a41 * b14 + a42 * b24 + a43 * b34 + a44 * b44;
+
+	::C ax_push(1, c11);
+	::C ax_push(1, c12);
+	::C ax_push(1, c13);
+	::C ax_push(1, c14);
+	::C ax_push(1, c21);
+	::C ax_push(1, c22);
+	::C ax_push(1, c23);
+	::C ax_push(1, c24);
+	::C ax_push(1, c31);
+	::C ax_push(1, c32);
+	::C ax_push(1, c33);
+	::C ax_push(1, c34);
+	::C ax_push(1, c41);
+	::C ax_push(1, c42);
+	::C ax_push(1, c43);
+	::C ax_push(1, c44);
+}

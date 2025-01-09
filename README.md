@@ -141,6 +141,23 @@ fn main() {
 }
 ```
 
+#### Matrix multiplication
+In this example we multiply two 2x2 matrices.
+```
+[1, 2] * [2, 0] = [ 4,  6]
+[3, 4]   [1, 3]   [10, 12]
+```
+```
+use math
+
+fn main() {
+	push 1 2 3 4 // (1, 2, 3, 4)
+	push 2 0 1 3 // (1, 2, 3, 4, 2, 0, 1, 3)
+	math.mul2m2m // (4, 6, 10, 12)
+}
+
+```
+
 ### Keywords
 
 #### const
