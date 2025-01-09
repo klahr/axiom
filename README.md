@@ -53,7 +53,7 @@ Performs addition on the two topmost values that have been pushed onto the stack
 ```
 print
 ```
-This writes the top value of the stack to `stdout`.
+This writes the stacks to `stdout`.
 
 ### Funtion Calls
 ```
