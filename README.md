@@ -164,6 +164,12 @@ fn main() {
 #### Rotate a point
 In this example we rotate a point (1, 0, 0, 1) by 90 degrees.
 ```
+[0, -1, 0, 0]   [1]   [0]
+[1,  0, 0, 0] * [0] = [1]
+[0,  0, 1, 0]   [0]   [0]
+[0,  0, 0, 1]   [1]   [1]
+```
+```
 use math
 
 fn main() {
