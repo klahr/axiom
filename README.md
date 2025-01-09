@@ -1,5 +1,5 @@
 # Axiom Programming Language
-
+![Alt text](animation.gif "Demo")
 ## Table of Contents
 - [Description](#description)
 - [Introduction](#introduction)
