@@ -149,22 +149,22 @@ fn main() {
 ```
 
 #### Get length of 2D vector
-In this example we calculate the length of a 2D vector between the points (1, 2) and (3, 4). Note that this is a simple example and the length can be calculated using the Pythagorean theorem by calling `std.hypot`.
+In this example we calculate the length of a 2D vector between the points (1, 2) and (3, 4). Note that this is a simple example and the length can be calculated using the Pythagorean theorem by calling `hypot`.
 ```
 use std
 
 fn get_length() {
-	rot      // (1, 3, 4, 2)
-	sub      // (1, 3, 2)
-	dup      // (1, 3, 2, 2)
-	mul      // (1, 3, 4)
-	swap     // (1, 4, 3)
-	rot      // (4, 3, 1)
-	sub      // (4, 2)
-	dup      // (4, 2, 2)
-	mul      // (4, 4)
-	add      // (8)
-	std.sqrt // (2.83)
+	rot  // (1, 3, 4, 2)
+	sub  // (1, 3, 2)
+	dup  // (1, 3, 2, 2)
+	mul  // (1, 3, 4)
+	swap // (1, 4, 3)
+	rot  // (4, 3, 1)
+	sub  // (4, 2)
+	dup  // (4, 2, 2)
+	mul  // (4, 4)
+	add  // (8)
+	sqrt // (2.83)
 }
 
 fn main() {
@@ -489,80 +489,67 @@ fn main() {
 }
 ```
 
-### Standard Library
-Axiom includes a standard library containing useful functions and constants.
-
-#### `fn std.ln`
+#### `ln`
 The natural logarithm.
 ```
-use std
-
 fn main() {
 	push 1 // (1)
-	std.ln // (0)
+	ln     // (0)
 }
 ```
 
-#### `fn std.log10`
+#### `log10`
 The base-10 logarithm.
 ```
-use std
-
 fn main() {
-	push 100   // (100)
-	std.log10  // (2)
+	push 100 // (100)
+	log10    // (2)
 }
 ```
 
-#### `fn std.pow`
+#### `pow`
 Calculates the power of.
 ```
-use std
-
 fn main() {
 	push 2 10 // (2, 10)
-	std.pow   // (1024)
+	pow       // (1024)
 }
 ```
 
-#### `fn std.sq`
+#### `sq`
 Square the topmost element.
 ```
-use std
-
 fn main() {
 	push 9 // (9)
-	std.sq // (81)
+	sq     // (81)
 }
 ```
 
-#### `fn std.sqrt`
+#### `sqrt`
 Square root of the topmost element.
 ```
-use std
-
 fn main() {
-	push 9   // (9)
-	std.sqrt // (3)
+	push 9 // (9)
+	sqrt   // (3)
 }
 ```
 
 
 #### More functions
 ```
-std.acos
-std.asin
-std.atan
-std.cbrt
-std.ceil
-std.cos
-std.exp
-std.exp2
-std.floor
-std.hypot
-std.round
-std.sin
-std.tan
+acos
+asin
+atan
+cbrt
+ceil
+cos
+exp
+exp2
+floor
+hypot
+round
+sin
+tan
 ```
 
 #### constants

@@ -53,6 +53,8 @@ func GenerateCCode(program *Program) CompilerInstructions {
 					}
 				}
 				args += ", " + strings.Join(formattedArgs, ", ")
+			} else if n.Name == "eval" {
+				args += ", \"" + n.Args[0] + "\""
 			} else {
 				if len(n.Args) > 0 {
 					args += ", (double)" + strings.Join(n.Args, ", (double)")
