@@ -53,6 +53,16 @@ $ axiom -run samples/hello-tau.ax
 6.283185
 ```
 ### Breaking Down Hello Tau
+This is available at `samples/hello-tau.ax`.
+```
+use std
+
+fn main() {
+	push std.PI std.PI
+	add
+	print
+}
+```
 ```
 use std
 ```
