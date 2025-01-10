@@ -15,7 +15,7 @@ Axiom is a native x86_64 stack-based programming language designed for solving m
 ```axiom
 use std
 
-// Write "6.28" (3.14 + 3.14) to stdout.
+// Print "6.28" (3.14 + 3.14) to stdout.
 fn main() {
 	push std.PI std.PI
 	add
@@ -24,7 +24,7 @@ fn main() {
 ```
 
 ## Introduction
-Axiom exclusively employs a singular data type—64-bit float. Additionally, it features a stack that supports fundamental operations such as `push`, `pop`, and others. Notably, the language has no stack allocated variables, return values, or any other states beyond the stack.
+Axiom employs a singular data type — 64-bit float. Additionally, it features four stacks (`a`, `b`, `c` and `d`) that supports fundamental operations such as `push`, `pop`, and many others.
 
 ## Install
 The project is written i Go, so you need to have Go installed on your machine. You can download it [here](https://golang.org/dl/) or install it using your package manager.
@@ -44,7 +44,7 @@ $ axiom -run samples/hello-tau.ax
 ```
 use std
 ```
-This statement imports the modules that are necessary for our use. In this instance, we utilize the `std` module.
+This statement imports the modules that are necessary for our use. In this instance, we utilize the `std` module as it contains the constant `PI`.
 
 ```
 fn main()
@@ -64,20 +64,43 @@ Performs addition on the two topmost values that have been pushed onto the stack
 ```
 print
 ```
-This writes the stacks to `stdout`.
+This prints the stacks to `stdout`.
 
-### Funtion Calls
+### First Program
 ```
-fn duplicate_top() {
-	dup
+$ mkdir hello
+$ cd hello
+$ touch hello.ax
+```
+Modify the `hello.ax` file to contain the following code:
+```
+fn main() {
+	write "Hello, World!\n"
+}
+```
+Compile and run the program:
+```
+$ axiom -run hello.ax
+Hello, World!
+```
+You may also compile the program to an executable:
+```
+$ axiom -o hello hello.ax
+$ ./hello
+Hello, World!
+```
+
+### Funtion calls
+```
+fn greet() {
+	write "Hello"
 }
 
 fn main() {
-	push 1        // (1)
-	duplicate_top // (1, 1)
+	greet
 }
 ```
-This code initiates a function call that takes the top value from the stack and pushes it.
+This code initiates a function call that prints "Hello" to `stdout`.
 
 ### Comments
 Comments in the code are denoted by `//`. It's important to note that multi-line comments are not supported.
@@ -88,7 +111,7 @@ fn main() {
 ```
 
 ### Modules
-Modules are searched for in the `root` folder of the project as well as in the `/usr/lib/axiom` directory.
+Modules are searched for in the `root` folder of the project as well as in the `/usr/lib/axiom` directory. You may also use an absolute or relative path to import a module.
 ```
 .
 ├── hello
@@ -126,7 +149,7 @@ fn main() {
 ```
 
 #### Get length of 2D vector
-In this example we calculate the length of a 2D vector between the points (1, 2) and (3, 4).
+In this example we calculate the length of a 2D vector between the points (1, 2) and (3, 4). Note that this is a simple example and the length can be calculated using the Pythagorean theorem by calling `std.hypot`.
 ```
 use std
 
