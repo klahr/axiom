@@ -362,7 +362,7 @@ This is used to evaluate one-line expressions.
 | `d`      | Duplicate top of the stack |
 ```
 fn main() {
-	eval "2 3 4 + + v" // (3)
+	eval "2 3 4 + + d * v" // (9)
 }
 ```
 
