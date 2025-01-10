@@ -1,3 +1,4 @@
 src/axiom
 bin
 *.so
+.ax_*
