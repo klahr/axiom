@@ -125,6 +125,10 @@ func (p *Parser) Parse() (Program, []error) {
 				pgm.Body = append(pgm.Body, n)
 			}
 			p.current++
+		case INLINE_C_START:
+			p.current++
+		case INLINE_C_END:
+			p.current++
 		case NEW_LINE:
 			p.current++
 		case CONST:
@@ -404,6 +408,10 @@ func (p *Parser) parseScope() ([]Node, error) {
 			} else {
 				nodes = append(nodes, n)
 			}
+			p.current++
+		case INLINE_C_START:
+			p.current++
+		case INLINE_C_END:
 			p.current++
 		case NEW_LINE:
 			if fnCall.Name != "" {

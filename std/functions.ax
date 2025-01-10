@@ -1,97 +1,135 @@
-::C #include <math.h>
+<<C #include <math.h> C>>
 
 fn sqrt() {
-	::C double result = sqrt(ax_stack[*ax_stack_ptr - 1]);
-	::C ax_stack[*ax_stack_ptr - 1] = result;
+<<C
+	double result = sqrt(ax_stack[*ax_stack_ptr - 1]);
+	ax_stack[*ax_stack_ptr - 1] = result;
+C>>
 }
 
 fn acos() {
-	::C double result = acos(ax_stack[*ax_stack_ptr - 1]);
-	::C ax_stack[*ax_stack_ptr - 1] = result;
+<<C
+	double result = acos(ax_stack[*ax_stack_ptr - 1]);
+	ax_stack[*ax_stack_ptr - 1] = result;
+C>>
 }
 
 fn asin() {
-	::C double result = acos(ax_stack[*ax_stack_ptr - 1]);
-	::C ax_stack[*ax_stack_ptr - 1] = result;
+<<C
+	double result = acos(ax_stack[*ax_stack_ptr - 1]);
+	ax_stack[*ax_stack_ptr - 1] = result;
+C>>
 }
 
 fn atan() {
-	::C double result = acos(ax_stack[*ax_stack_ptr - 1]);
-	::C ax_stack[*ax_stack_ptr - 1] = result;
+<<C
+	double result = acos(ax_stack[*ax_stack_ptr - 1]);
+	ax_stack[*ax_stack_ptr - 1] = result;
+C>>
 }
 
 fn cbrt() {
-	::C double result = cbrt(ax_stack[*ax_stack_ptr - 1]);
-	::C ax_stack[*ax_stack_ptr - 1] = result;
+<<C
+	double result = cbrt(ax_stack[*ax_stack_ptr - 1]);
+	ax_stack[*ax_stack_ptr - 1] = result;
+C>>
 }
 
 fn ceil() {
-	::C double result = ceil(ax_stack[*ax_stack_ptr - 1]);
-	::C ax_stack[*ax_stack_ptr - 1] = result;
+<<C
+	double result = ceil(ax_stack[*ax_stack_ptr - 1]);
+	ax_stack[*ax_stack_ptr - 1] = result;
+C>>
 }
 
 fn cos() {
-	::C double result = cos(ax_stack[*ax_stack_ptr - 1]);
-	::C ax_stack[*ax_stack_ptr - 1] = result;
+<<C
+	double result = cos(ax_stack[*ax_stack_ptr - 1]);
+	ax_stack[*ax_stack_ptr - 1] = result;
+C>>
 }
 
 fn exp() {
-	::C double result = exp(ax_stack[*ax_stack_ptr - 1]);
-	::C ax_stack[*ax_stack_ptr - 1] = result;
+<<C
+	double result = exp(ax_stack[*ax_stack_ptr - 1]);
+	ax_stack[*ax_stack_ptr - 1] = result;
+C>>
 }
 
 fn exp2() {
-	::C double result = exp2(ax_stack[*ax_stack_ptr - 1]);
-	::C ax_stack[*ax_stack_ptr - 1] = result;
+<<C
+	double result = exp2(ax_stack[*ax_stack_ptr - 1]);
+	ax_stack[*ax_stack_ptr - 1] = result;
+C>>
 }
 
 fn floor() {
-	::C double result = floor(ax_stack[*ax_stack_ptr - 1]);
-	::C ax_stack[*ax_stack_ptr - 1] = result;
+<<C
+	double result = floor(ax_stack[*ax_stack_ptr - 1]);
+	ax_stack[*ax_stack_ptr - 1] = result;
+C>>
 }
 
 fn hypot() {
-	::C double result = hypot(ax_stack[*ax_stack_ptr - 2], ax_stack[*ax_stack_ptr - 1]);
-	::C ax_stack[*ax_stack_ptr - 2] = result;
-	::C ax_pop(0);
+<<C
+	double result = hypot(ax_stack[*ax_stack_ptr - 2], ax_stack[*ax_stack_ptr - 1]);
+	ax_stack[*ax_stack_ptr - 2] = result;
+	ax_pop(0);
+C>>
 }
 
 fn round() {
-	::C double result = round(ax_stack[*ax_stack_ptr - 1]);
-	::C ax_stack[*ax_stack_ptr - 1] = result;
+<<C
+	double result = round(ax_stack[*ax_stack_ptr - 1]);
+	ax_stack[*ax_stack_ptr - 1] = result;
+C>>
 }
 
 fn sin() {
-	::C double result = sin(ax_stack[*ax_stack_ptr - 1]);
-	::C ax_stack[*ax_stack_ptr - 1] = result;
+<<C
+	double result = sin(ax_stack[*ax_stack_ptr - 1]);
+	ax_stack[*ax_stack_ptr - 1] = result;
+C>>
 }
 
 fn tan() {
-	::C double result = tan(ax_stack[*ax_stack_ptr - 1]);
-	::C ax_stack[*ax_stack_ptr - 1] = result;
+<<C
+	double result = tan(ax_stack[*ax_stack_ptr - 1]);
+	ax_stack[*ax_stack_ptr - 1] = result;
+C>>
 }
 
 fn ln() {
-	::C double result = log(ax_stack[*ax_stack_ptr - 1]);
-	::C ax_stack[*ax_stack_ptr - 1] = result;
+<<C
+	double result = log(ax_stack[*ax_stack_ptr - 1]);
+	ax_stack[*ax_stack_ptr - 1] = result;
+C>>
 }
 
 fn log10() {
-	::C double result = log10(ax_stack[*ax_stack_ptr - 1]);
-	::C ax_stack[*ax_stack_ptr - 1] = result;
+<<C
+	double result = log10(ax_stack[*ax_stack_ptr - 1]);
+	ax_stack[*ax_stack_ptr - 1] = result;
+C>>
 }
 
 fn log2() {
-	::C double result = log2(ax_stack[*ax_stack_ptr - 1]);
-	::C ax_stack[*ax_stack_ptr - 1] = result;
+<<C
+	double result = log2(ax_stack[*ax_stack_ptr - 1]);
+	ax_stack[*ax_stack_ptr - 1] = result;
+C>>
 }
 
 fn pow() {
-	::C double result = pow(ax_stack[*ax_stack_ptr - 2], ax_stack[*ax_stack_ptr - 1]);
-	::C ax_stack[*ax_stack_ptr - 2] = result;
-	::C ax_pop(0);
+<<C
+	double result = pow(ax_stack[*ax_stack_ptr - 2], ax_stack[*ax_stack_ptr - 1]);
+	ax_stack[*ax_stack_ptr - 2] = result;
+	ax_pop(0);
+C>>
 }
 
 fn sq() {
-	::C ax_stack[*ax_stack_ptr - 1] *= ax_stack[*ax_stack_ptr - 1];
+<<C
+	ax_stack[*ax_stack_ptr - 1] *= ax_stack[*ax_stack_ptr - 1];
+C>>
 }

@@ -1,7 +1,9 @@
-::C #include <math.h>
+<<C #include <math.h> C>>
 
 fn length2v() {
-	::C double result = hypot(ax_stack[*ax_stack_ptr - 2], ax_stack[*ax_stack_ptr - 1]);
-	::C ax_stack[*ax_stack_ptr - 2] = result;
-	::C ax_pop(0);
+<<C
+	double result = hypot(ax_stack[*ax_stack_ptr - 2], ax_stack[*ax_stack_ptr - 1]);
+	ax_stack[*ax_stack_ptr - 2] = result;
+	ax_pop(0);
+C>>
 }

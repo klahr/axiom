@@ -15,6 +15,7 @@ type Lexer struct {
 	position     int
 	readPosition int
 	ch           byte
+	inInlineC    bool
 }
 
 func NewLexer(source string) *Lexer {
@@ -145,9 +146,8 @@ func (l *Lexer) readNumber() string {
 	start := l.position
 
 	if l.ch == '-' {
-		l.readChar() // Move past the '-'
+		l.readChar()
 		if !isDigit(l.ch) && l.ch != '.' {
-			// If not followed by a digit or a '.', it's not a number
 			l.position = start
 			l.readPosition = start + 1
 			l.ch = '-'
@@ -179,20 +179,27 @@ func (l *Lexer) readIdentifier() string {
 	return l.source[start:l.position]
 }
 
-func (l *Lexer) readInlineC() string {
-	for i := 0; i < len("::C"); i++ {
-		l.readChar()
-	}
-
-	for l.ch == ' ' || l.ch == '\t' {
-		l.readChar()
-	}
-
+func (l *Lexer) readLiteralBlock() string {
 	start := l.position
-	for l.ch != '\n' && l.ch != 0 {
+
+	for {
+		if l.ch == 'C' && l.peek() == '>' && l.peekAhead(2) == '>' {
+			break
+		}
+		if l.ch == 0 {
+			break
+		}
 		l.readChar()
 	}
+
 	return l.source[start:l.position]
+}
+
+func (l *Lexer) peekAhead(offset int) byte {
+	if l.readPosition+offset-1 >= len(l.source) {
+		return 0
+	}
+	return l.source[l.readPosition+offset-1]
 }
 
 func (l *Lexer) NextToken() Token {
@@ -200,8 +207,24 @@ func (l *Lexer) NextToken() Token {
 
 	l.skipWhitespace()
 
-	if l.ch == ':' && l.peek() == ':' && strings.HasPrefix(l.source[l.position:], "::C") {
-		literal := l.readInlineC()
+	if !l.inInlineC && l.ch == '<' && l.peek() == '<' && l.peekAhead(2) == 'C' {
+		l.readChar()
+		l.readChar()
+		l.readChar()
+		l.inInlineC = true
+		return Token{Type: INLINE_C_START, Literal: "<<C"}
+	}
+
+	if l.inInlineC && l.ch == 'C' && l.peek() == '>' && l.peekAhead(2) == '>' {
+		l.readChar()
+		l.readChar()
+		l.readChar()
+		l.inInlineC = false
+		return Token{Type: INLINE_C_END, Literal: "C>>"}
+	}
+
+	if l.inInlineC {
+		literal := l.readLiteralBlock()
 		return Token{Type: INLINE_C, Literal: literal}
 	}
 
@@ -224,12 +247,6 @@ func (l *Lexer) NextToken() Token {
 		tok = newToken(NEW_LINE, l.ch)
 	case '=':
 		tok = newToken(EQUALS, l.ch)
-	case '-':
-		if isDigit(l.peek()) || l.peek() == '.' {
-			literal := l.readNumber()
-			return Token{Type: FLOAT, Literal: literal}
-		}
-		tok = newToken(DASH, l.ch)
 	case 0:
 		tok.Literal = ""
 		tok.Type = EOF

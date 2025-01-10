@@ -1,5 +1,7 @@
-::C #include <stdlib.h>
+<<C #include <stdlib.h> C>>
 
 fn exit(status) {
-	::C exit((int)status);
+	<<C
+		exit((int)status);
+	C>>
 }
