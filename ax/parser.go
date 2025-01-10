@@ -336,7 +336,7 @@ func (p *Parser) parseFn() (Node, error) {
 	if t.Type != LPAREN {
 		return nil, ParseError{
 			Code:    1,
-			Message: fmt.Sprintf("expected LPAREN, got %s", t.Type),
+			Message: fmt.Sprintf("expected ‘(‘ but got ‘%s‘", t.Type),
 		}
 	}
 	for p.current < len(p.tokens) {
