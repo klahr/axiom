@@ -53,6 +53,10 @@ func (l *Lexer) preProcess(s string) string {
 			path := matches[1]
 
 			if !dirExists(path) {
+				path = filepath.Join("/usr/lib/axiom", path)
+			}
+
+			if !dirExists(path) {
 				log.FatalError(fmt.Sprintf("%s is not a directory\n", path))
 				continue
 			}
