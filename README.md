@@ -11,16 +11,28 @@
 ## Description
 Axiom is a native x86_64 stack-based programming language designed for solving mathematical problems.
 
-### Hello Tau
-```axiom
-use std
-
-// Print "6.28" (3.14 + 3.14) to stdout.
+### First Program
+```
+$ mkdir hello
+$ cd hello
+$ touch hello.ax
+```
+Modify the `hello.ax` file to contain the following code:
+```
 fn main() {
-	push std.PI std.PI
-	add
-	print
+	write "Hello, World!\n"
 }
+```
+Compile and run the program:
+```
+$ axiom -run hello.ax
+Hello, World!
+```
+You may also compile the program to an executable:
+```
+$ axiom -o hello hello.ax
+$ ./hello
+Hello, World!
 ```
 
 ## Introduction
@@ -65,30 +77,6 @@ Performs addition on the two topmost values that have been pushed onto the stack
 print
 ```
 This prints the stacks to `stdout`.
-
-### First Program
-```
-$ mkdir hello
-$ cd hello
-$ touch hello.ax
-```
-Modify the `hello.ax` file to contain the following code:
-```
-fn main() {
-	write "Hello, World!\n"
-}
-```
-Compile and run the program:
-```
-$ axiom -run hello.ax
-Hello, World!
-```
-You may also compile the program to an executable:
-```
-$ axiom -o hello hello.ax
-$ ./hello
-Hello, World!
-```
 
 ### Funtion calls
 ```
