@@ -103,7 +103,6 @@ $ axiom -run main.ax
 ```
 
 ### Simple examples
-Perform the addition of two numbers and output the result to the standard output (`stdout`). The contents of the stack are presented within parentheses. Each `main` function executes the same addition operation but employs distinct approaches.
 
 #### Multiply element 0 and 2 of the stack
 ```
