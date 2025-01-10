@@ -3,6 +3,8 @@
 ## Table of Contents
 - [Description](#description)
 - [Introduction](#introduction)
+- [Install](#install)
+- [Usage](#usage)
 - [Maintainers](#maintainers)
 - [Contributing](#contributing)
 
@@ -23,6 +25,15 @@ fn main() {
 
 ## Introduction
 Axiom exclusively employs a singular data type—64-bit float. Additionally, it features a stack that supports fundamental operations such as `push`, `pop`, and others. Notably, the language has no stack allocated variables, return values, or any other states beyond the stack.
+
+## Install
+The project is written i Go, so you need to have Go installed on your machine. You can download it [here](https://golang.org/dl/) or install it using your package manager.
+```bash
+$ make
+$ sudo make install
+```
+
+## Usage
 
 ### Compile And Run
 ```
