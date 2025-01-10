@@ -72,7 +72,6 @@ func main() {
 		}
 
 		cmdArgs := append(linkerFlags, "-O3", "-fdiagnostics-format=json", ".ax_generated.c", "-o", output)
-		fmt.Println("gcc", cmdArgs)
 		cmd := exec.Command("gcc", cmdArgs...)
 
 		var stdout, stderr bytes.Buffer
