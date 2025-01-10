@@ -151,8 +151,7 @@ void ax_rot(int n) {
 	ax_stack[*ax_stack_ptr - 1] = a;
 }
 
-// TODO: Rename this function to ax_rot2
-void ax_rotd(int n) {
+void ax_rot2(int n) {
 	double a = ax_stack[*ax_stack_ptr - 6];
 	double b = ax_stack[*ax_stack_ptr - 5];
 	double c = ax_stack[*ax_stack_ptr - 4];

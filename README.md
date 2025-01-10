@@ -389,12 +389,12 @@ fn main() {
 	rot          // (1, 3, 4, 2)
 }
 ```
-#### rotd
+#### rot2
 Rotates the six elements currently at the top of the stack.
 ```
 fn main() {
 	push 1 2 3 4 5 6 7 // (1, 2, 3, 4, 5, 6, 7)
-	rotd               // (1, 3, 4, 5, 6, 7, 2)
+	rot2               // (1, 3, 4, 5, 6, 7, 2)
 }
 ```
 
