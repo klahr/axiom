@@ -350,11 +350,19 @@ fn main() {
 }
 ```
 
-#### `eval (not yet supported)`
+#### `eval`
 This is used to evaluate one-line expressions.
+| Command- | Description                |
+| -------- | -------------------------- |
+| `+`, `-` | Addition, subtraction      |
+| `*`, `/` | Multiplication, division   |
+| `%`      | Modulo (remainder)         |
+| `^`      | Exponentiation             |
+| `v`      | Square root                |
+| `d`      | Duplicate top of the stack |
 ```
 fn main() {
-	eval 2 3 5 + + // (10)
+	eval "2 3 4 + + v" // (3)
 }
 ```
 
