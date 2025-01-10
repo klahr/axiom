@@ -82,10 +82,10 @@ func GenerateCCode(program *Program) CompilerInstructions {
 			s := fmt.Sprintf("\tif (ax_stack[*ax_stack_ptr - 1] <= ax_stack[*ax_stack_ptr - 2]) goto %s;\n", n.Label)
 			sb.WriteString(s)
 		case Jz:
-			s := fmt.Sprintf("\tif (ax_stack[*ax_stack_ptr - 1] == 0) goto %s;\n", n.Label)
+			s := fmt.Sprintf("\tif (ax_stack[*ax_stack_ptr - 1] == 0.0) goto %s;\n", n.Label)
 			sb.WriteString(s)
 		case Jnz:
-			s := fmt.Sprintf("\tif (ax_stack[*ax_stack_ptr - 1] != 0) goto %s;\n", n.Label)
+			s := fmt.Sprintf("\tif (ax_stack[*ax_stack_ptr - 1] != 0.0) goto %s;\n", n.Label)
 			sb.WriteString(s)
 		}
 	}

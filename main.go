@@ -24,7 +24,9 @@ func main() {
 	flag.StringVar(&args.Output, "o", "a.out", "Output filename")
 	flag.BoolVar(&args.Run, "run", false, "Run the compiled program")
 	flag.BoolVar(&args.SaveTemps, "save-temps", false, "Save temporary files")
+	flag.Var(&args.LinkerFlags, "l", "Linker flag")
 	flag.Parse()
+
 	args.Sources = flag.Args()
 
 	if len(args.Sources) == 0 {
@@ -64,7 +66,14 @@ func main() {
 			output = ".ax_run.out"
 		}
 
-		cmd := exec.Command("gcc", "-lm", "-O3", "-fdiagnostics-format=json", ".ax_generated.c", "-o", output)
+		linkerFlags := []string{"-lm"}
+		for _, flag := range args.LinkerFlags {
+			linkerFlags = append(linkerFlags, "-l"+flag)
+		}
+
+		cmdArgs := append(linkerFlags, "-O3", "-fdiagnostics-format=json", ".ax_generated.c", "-o", output)
+		fmt.Println("gcc", cmdArgs)
+		cmd := exec.Command("gcc", cmdArgs...)
 
 		var stdout, stderr bytes.Buffer
 		cmd.Stdout = &stdout
