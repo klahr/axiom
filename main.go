@@ -2,14 +2,22 @@ package main
 
 import (
 	"bytes"
+	"encoding/json"
 	"flag"
 	"fmt"
+	"io"
 	"os"
 	"os/exec"
+	"strings"
 
 	"git.sr.ht/~klahr/axiom/ax"
 	"git.sr.ht/~klahr/axiom/log"
 )
+
+type GccError struct {
+	Kind    string `json:"kind"`
+	Message string `json:"message"`
+}
 
 func main() {
 	var args ax.Args
@@ -33,17 +41,17 @@ func main() {
 
 	lexer := ax.NewLexer(string(input))
 	for t := lexer.NextToken(); t.Type != ax.EOF; t = lexer.NextToken() {
-		//fmt.Printf("%+v\n", t)
+		//		fmt.Printf("%+v\n", t)
 		tokens = append(tokens, t)
 	}
 
 	parser := ax.NewParser(tokens)
 	if p, errs := parser.Parse(); len(errs) > 0 {
 		for _, err := range errs {
-			fmt.Println(err)
+			log.ParseError(err.(ax.ParseError))
 		}
 	} else {
-		//fmt.Printf("%+v\n", p)
+		//		fmt.Printf("%+v\n", p)
 		ci := ax.GenerateCCode(&p)
 		//fmt.Println(ci.Source)
 		os.WriteFile(".ax_generated.c", []byte(ci.Source), 0644)
@@ -63,12 +71,25 @@ func main() {
 		cmd.Stderr = &stderr
 
 		if err := cmd.Run(); err != nil {
-			fmt.Printf("gcc error: %s\n", stderr.String())
-			return
-		}
+			content := stderr.Bytes()
+			decoder := json.NewDecoder(bytes.NewReader(content))
+			var gccErrs []GccError
 
-		if stdout.Len() > 0 {
-			fmt.Println("gcc output:", stdout.String())
+			//fmt.Println("gcc output:", stdout.String())
+
+			if err := decoder.Decode(&gccErrs); err != nil {
+				log.FatalError(err.Error())
+			}
+
+			for _, gccErr := range gccErrs {
+				log.Error(strings.ReplaceAll(gccErr.Message, "ax_", ""))
+			}
+
+			bufferedReader := decoder.Buffered()
+			if remaining, err := io.ReadAll(bufferedReader); err == nil || err == io.EOF {
+				fmt.Println(string(remaining))
+			}
+			return
 		}
 
 		if args.Run {

@@ -68,6 +68,18 @@ type ScopeBegin struct {
 type ScopeEnd struct {
 }
 
+type ParseError struct {
+	Position int
+	Line     int
+	Code     int
+	Message  string
+	Filename string
+}
+
+func (e ParseError) Error() string {
+	return e.Message
+}
+
 func NewParser(tokens []Token) *Parser {
 	return &Parser{tokens: tokens, current: 0}
 }
@@ -92,7 +104,10 @@ func (p *Parser) Parse() (Program, []error) {
 				pgm.Body = append(pgm.Body, n)
 				t = p.tokens[p.current]
 				if t.Type != LBRACE {
-					errs = append(errs, fmt.Errorf("expected LBRACE, got %s", t.Type))
+					errs = append(errs, ParseError{
+						Code:    1,
+						Message: "expected ‘{’ at end of input",
+					})
 				} else {
 					pgm.Body = append(pgm.Body, ScopeBegin{})
 					p.current++
@@ -120,7 +135,10 @@ func (p *Parser) Parse() (Program, []error) {
 			}
 			p.current++
 		default:
-			errs = append(errs, fmt.Errorf("unexpected token %s", t.Type))
+			errs = append(errs, ParseError{
+				Code:    1,
+				Message: fmt.Sprintf("unexpected ‘%s’", t.Literal),
+			})
 			p.current++
 		}
 	}
@@ -131,17 +149,26 @@ func (p *Parser) parseConst() (Node, error) {
 	p.current++
 	t := p.tokens[p.current]
 	if t.Type != IDENT {
-		return nil, fmt.Errorf("expected IDENT, got %s", t.Type)
+		return nil, ParseError{
+			Code:    1,
+			Message: fmt.Sprintf("expected IDENT, got %s", t.Type),
+		}
 	}
 	var c Const
 	c.Name = t.Literal
 	p.current++
 	if p.tokens[p.current].Type != EQUALS {
-		return nil, fmt.Errorf("expected EQUALS, got %s", p.tokens[p.current].Type)
+		return nil, ParseError{
+			Code:    1,
+			Message: fmt.Sprintf("expected EQUALS, got %s", p.tokens[p.current].Type),
+		}
 	}
 	p.current++
 	if p.tokens[p.current].Type != FLOAT {
-		return nil, fmt.Errorf("expected FLOAT, got %s", p.tokens[p.current].Type)
+		return nil, ParseError{
+			Code:    1,
+			Message: fmt.Sprintf("expected FLOAT, got %s", p.tokens[p.current].Type),
+		}
 	}
 	c.Value = p.tokens[p.current].Literal
 	return c, nil
@@ -151,7 +178,10 @@ func (p *Parser) parseJmp() (Node, error) {
 	p.current++
 	t := p.tokens[p.current]
 	if t.Type != IDENT {
-		return nil, fmt.Errorf("expected IDENT, got %s", t.Type)
+		return nil, ParseError{
+			Code:    1,
+			Message: fmt.Sprintf("expected IDENT, got %s", t.Type),
+		}
 	}
 	return Jump{
 		Label: t.Literal,
@@ -162,7 +192,10 @@ func (p *Parser) parseJe() (Node, error) {
 	p.current++
 	t := p.tokens[p.current]
 	if t.Type != IDENT {
-		return nil, fmt.Errorf("expected IDENT, got %s", t.Type)
+		return nil, ParseError{
+			Code:    1,
+			Message: fmt.Sprintf("expected IDENT, got %s", t.Type),
+		}
 	}
 	return Je{
 		Label: t.Literal,
@@ -173,7 +206,10 @@ func (p *Parser) parseJg() (Node, error) {
 	p.current++
 	t := p.tokens[p.current]
 	if t.Type != IDENT {
-		return nil, fmt.Errorf("expected IDENT, got %s", t.Type)
+		return nil, ParseError{
+			Code:    1,
+			Message: fmt.Sprintf("expected IDENT, got %s", t.Type),
+		}
 	}
 	return Jg{
 		Label: t.Literal,
@@ -184,7 +220,10 @@ func (p *Parser) parseJge() (Node, error) {
 	p.current++
 	t := p.tokens[p.current]
 	if t.Type != IDENT {
-		return nil, fmt.Errorf("expected IDENT, got %s", t.Type)
+		return nil, ParseError{
+			Code:    1,
+			Message: fmt.Sprintf("expected IDENT, got %s", t.Type),
+		}
 	}
 	return Jge{
 		Label: t.Literal,
@@ -195,7 +234,10 @@ func (p *Parser) parseJl() (Node, error) {
 	p.current++
 	t := p.tokens[p.current]
 	if t.Type != IDENT {
-		return nil, fmt.Errorf("expected IDENT, got %s", t.Type)
+		return nil, ParseError{
+			Code:    1,
+			Message: fmt.Sprintf("expected IDENT, got %s", t.Type),
+		}
 	}
 	return Jl{
 		Label: t.Literal,
@@ -206,7 +248,10 @@ func (p *Parser) parseJle() (Node, error) {
 	p.current++
 	t := p.tokens[p.current]
 	if t.Type != IDENT {
-		return nil, fmt.Errorf("expected IDENT, got %s", t.Type)
+		return nil, ParseError{
+			Code:    1,
+			Message: fmt.Sprintf("expected IDENT, got %s", t.Type),
+		}
 	}
 	return Jle{
 		Label: t.Literal,
@@ -217,7 +262,10 @@ func (p *Parser) parseJne() (Node, error) {
 	p.current++
 	t := p.tokens[p.current]
 	if t.Type != IDENT {
-		return nil, fmt.Errorf("expected IDENT, got %s", t.Type)
+		return nil, ParseError{
+			Code:    1,
+			Message: fmt.Sprintf("expected IDENT, got %s", t.Type),
+		}
 	}
 	return Jne{
 		Label: t.Literal,
@@ -228,7 +276,10 @@ func (p *Parser) parseJnz() (Node, error) {
 	p.current++
 	t := p.tokens[p.current]
 	if t.Type != IDENT {
-		return nil, fmt.Errorf("expected IDENT, got %s", t.Type)
+		return nil, ParseError{
+			Code:    1,
+			Message: fmt.Sprintf("expected IDENT, got %s", t.Type),
+		}
 	}
 	return Jnz{
 		Label: t.Literal,
@@ -239,7 +290,10 @@ func (p *Parser) parseJz() (Node, error) {
 	p.current++
 	t := p.tokens[p.current]
 	if t.Type != IDENT {
-		return nil, fmt.Errorf("expected IDENT, got %s", t.Type)
+		return nil, ParseError{
+			Code:    1,
+			Message: fmt.Sprintf("expected IDENT, got %s", t.Type),
+		}
 	}
 	return Jz{
 		Label: t.Literal,
@@ -250,7 +304,10 @@ func (p *Parser) parseUse() (Node, error) {
 	p.current++
 	t := p.tokens[p.current]
 	if t.Type != IDENT {
-		return nil, fmt.Errorf("expected IDENT, got %s", t.Type)
+		return nil, ParseError{
+			Code:    1,
+			Message: fmt.Sprintf("expected IDENT, got %s", t.Type),
+		}
 	}
 	p.current++
 	return IncludeDirective{
@@ -263,7 +320,10 @@ func (p *Parser) parseFn() (Node, error) {
 	p.current++
 	t := p.tokens[p.current]
 	if t.Type != IDENT {
-		return nil, fmt.Errorf("expected IDENT, got %s", t.Type)
+		return nil, ParseError{
+			Code:    1,
+			Message: fmt.Sprintf("expected IDENT, got %s", t.Type),
+		}
 	}
 	fd.Name = t.Literal
 	if fd.Name == "main" {
@@ -274,7 +334,10 @@ func (p *Parser) parseFn() (Node, error) {
 	p.current++
 	t = p.tokens[p.current]
 	if t.Type != LPAREN {
-		return nil, fmt.Errorf("expected LPAREN, got %s", t.Type)
+		return nil, ParseError{
+			Code:    1,
+			Message: fmt.Sprintf("expected LPAREN, got %s", t.Type),
+		}
 	}
 	for p.current < len(p.tokens) {
 		p.current++
@@ -289,7 +352,10 @@ func (p *Parser) parseFn() (Node, error) {
 			})
 		} else if t.Type == COMMA && t.Type != RPAREN {
 		} else {
-			return nil, fmt.Errorf("unexpected token %s", t.Type)
+			return nil, ParseError{
+				Code:    1,
+				Message: "expected declaration specifiers at end of input",
+			}
 		}
 	}
 	return fd, nil
