@@ -205,3 +205,6 @@ void ax_write(int n, const char* format, ...) {
 	va_end(args);
 }
 
+void ax_over(int n) {
+	ax_push(1, ax_stack[*ax_stack_ptr - 2]);
+}

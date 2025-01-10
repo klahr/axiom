@@ -362,6 +362,15 @@ fn main() {
 }
 ```
 
+#### `over`
+Duplicates the second element from the top of the stack.
+```
+fn main() {
+	push 1 2 3 // (1, 2, 3)
+	over       // (1, 2, 3, 2)
+}
+```
+
 #### `pop`
 Removes the element at the top of the stack.
 ```
