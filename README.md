@@ -352,7 +352,7 @@ fn main() {
 
 #### `eval`
 This is used to evaluate one-line expressions.
-| Command- | Description                |
+| Command  | Description                |
 | -------- | -------------------------- |
 | `+`, `-` | Addition, subtraction      |
 | `*`, `/` | Multiplication, division   |
