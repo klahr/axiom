@@ -402,6 +402,9 @@ func (p *Parser) parseScope() ([]Node, error) {
 		case FLOAT:
 			fnCall.Args = append(fnCall.Args, t.Literal)
 			p.current++
+		case STRING:
+			fnCall.Args = append(fnCall.Args, t.Literal)
+			p.current++
 		case INLINE_C:
 			if n, err := p.parseInlineC(); err != nil {
 				return nil, err

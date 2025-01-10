@@ -122,6 +122,23 @@ func (l *Lexer) readChar() {
 	l.readPosition++
 }
 
+func (l *Lexer) readString() string {
+	start := l.position + 1
+	for {
+		l.readChar()
+		if l.ch == '"' {
+			break
+		}
+		if l.ch == '\\' && l.peek() == '"' {
+			l.readChar()
+		}
+		if l.ch == 0 {
+			log.FatalError("Unterminated string literal")
+		}
+	}
+	return l.source[start:l.position]
+}
+
 func (l *Lexer) skipComment() {
 	if l.ch == '/' && l.peek() == '/' {
 		l.readChar()
@@ -206,6 +223,12 @@ func (l *Lexer) NextToken() Token {
 	var tok Token
 
 	l.skipWhitespace()
+
+	if l.ch == '"' {
+		literal := l.readString()
+		l.readChar()
+		return Token{Type: STRING, Literal: literal}
+	}
 
 	if !l.inInlineC && l.ch == '<' && l.peek() == '<' && l.peekAhead(2) == 'C' {
 		l.readChar()

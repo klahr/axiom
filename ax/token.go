@@ -31,6 +31,7 @@ const (
 	NEW_LINE       TokenType = "NEW_LINE"
 	RBRACE         TokenType = "}"
 	RPAREN         TokenType = ")"
+	STRING         TokenType = "STRING"
 	USE            TokenType = "USE"
 )
 

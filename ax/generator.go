@@ -43,8 +43,20 @@ func GenerateCCode(program *Program) CompilerInstructions {
 			sb.WriteString(s)
 		case FunctionCall:
 			args := strconv.Itoa(len(n.Args))
-			if len(n.Args) > 0 {
-				args += ", (double)" + strings.Join(n.Args, ", (double)")
+			if n.Name == "write" {
+				var formattedArgs []string
+				for _, arg := range n.Args {
+					if _, err := strconv.ParseFloat(arg, 64); err == nil {
+						formattedArgs = append(formattedArgs, arg)
+					} else {
+						formattedArgs = append(formattedArgs, fmt.Sprintf("\"%s\"", arg))
+					}
+				}
+				args += ", " + strings.Join(formattedArgs, ", ")
+			} else {
+				if len(n.Args) > 0 {
+					args += ", (double)" + strings.Join(n.Args, ", (double)")
+				}
 			}
 			s := fmt.Sprintf("\t%s(%s);\n", "ax_"+strings.Replace(n.Name, ".", "_", 1), args)
 			sb.WriteString(s)

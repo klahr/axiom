@@ -449,6 +449,14 @@ fn main() {
 }
 ```
 
+#### `write`
+It is possible to write to `stdout` using the `write` keyword.
+```
+fn main() {
+	write "Hello, %s!\n" "John Doe"
+}
+```
+
 ### Standard Library
 Axiom includes a standard library containing useful functions and constants.
 
