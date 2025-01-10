@@ -48,7 +48,7 @@ func main() {
 	parser := ax.NewParser(tokens)
 	if p, errs := parser.Parse(); len(errs) > 0 {
 		for _, err := range errs {
-			log.ParseError(err.(ax.ParseError))
+			log.Error(err.(ax.ParseError).Message)
 		}
 	} else {
 		//		fmt.Printf("%+v\n", p)

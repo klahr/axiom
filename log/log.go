@@ -3,8 +3,6 @@ package log
 import (
 	"fmt"
 	"os"
-
-	"git.sr.ht/~klahr/axiom/ax"
 )
 
 const (
@@ -13,14 +11,6 @@ const (
 	Red   = "\033[31m"
 	White = "\033[37m"
 )
-
-func ParseError(p ax.ParseError) {
-	fmt.Printf("%s%s%s:%d:%d:%s %s%serror:%s %s\n",
-		Bold, White, p.Filename, p.Line, p.Position, Reset,
-		Bold, Red, Reset,
-		p.Message,
-	)
-}
 
 func Error(msg string) {
 	fmt.Printf("%s%saxiom:%s %s%serror:%s %s\n",

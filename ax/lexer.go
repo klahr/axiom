@@ -6,6 +6,8 @@ import (
 	"path/filepath"
 	"regexp"
 	"strings"
+
+	"git.sr.ht/~klahr/axiom/log"
 )
 
 type Lexer struct {
@@ -31,6 +33,14 @@ func (l *Lexer) peek() byte {
 	return l.source[l.readPosition]
 }
 
+func dirExists(path string) bool {
+	if info, err := os.Stat(path); err != nil {
+		return false
+	} else {
+		return info.IsDir()
+	}
+}
+
 func (l *Lexer) preProcess(s string) string {
 	regex := regexp.MustCompile(`^use (.+)$`)
 
@@ -42,31 +52,26 @@ func (l *Lexer) preProcess(s string) string {
 		if matches := regex.FindStringSubmatch(line); matches != nil {
 			path := matches[1]
 
-			if !strings.Contains(path, "/") {
-				folderPath := path
-				pattern := filepath.Join(folderPath, "*.ax")
-				files, err := filepath.Glob(pattern)
-				if err != nil {
-					fmt.Printf("Error reading files in folder %s: %v\n", folderPath, err)
-					continue
-				}
+			if !dirExists(path) {
+				log.FatalError(fmt.Sprintf("%s is not a directory\n", path))
+				continue
+			}
 
-				for _, file := range files {
-					content, err := os.ReadFile(file)
-					if err != nil {
-						fmt.Printf("Error reading file %s: %v\n", file, err)
-						continue
-					}
-					outputLines = append(outputLines, l.namespace(path, string(content)))
-				}
-			} else {
-				filePath := path + ".ax"
-				content, err := os.ReadFile(filePath)
+			pattern := filepath.Join(path, "*.ax")
+			files, err := filepath.Glob(pattern)
+			if err != nil {
+				log.Error(fmt.Sprintf("Error reading files in folder %s: %v\n", path, err))
+				continue
+			}
+
+			for _, file := range files {
+				content, err := os.ReadFile(file)
 				if err != nil {
-					fmt.Printf("Error reading file %s: %v\n", filePath, err)
+					fmt.Printf("Error reading file %s: %v\n", file, err)
 					continue
 				}
-				outputLines = append(outputLines, l.namespace(strings.TrimSuffix(path, "/"), string(content)))
+				path = path[strings.LastIndex(path, "/")+1:]
+				outputLines = append(outputLines, l.namespace(path, string(content)))
 			}
 		} else {
 			outputLines = append(outputLines, line)
