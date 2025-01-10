@@ -1,5 +1,7 @@
 #include <stdio.h>
 #include <stdarg.h>
+#include <string.h>
+#include <stdlib.h>
 
 #define AX_STACK_COUNT 4
 #define AX_STACK_SIZE 128
@@ -183,5 +185,16 @@ void ax_inc(int n) {
 
 void ax_dec(int n) {
 	ax_stack[*ax_stack_ptr - 1] -= 1;
+}
+
+void ax_read(int n) {
+	char input[1024];
+	if (fgets(input, sizeof(input), stdin) != NULL) {
+		char *token = strtok(input, " ");
+		while (token != NULL) {
+			ax_push(1, atof(token));
+			token = strtok(NULL, " ");
+		}
+	}
 }
 

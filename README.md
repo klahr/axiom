@@ -381,15 +381,18 @@ fn main() {
 }
 ```
 
-#### `read (not yet supported)`
-Read a value from standard input (`stdin`).
-```
-$ echo "100 200" | ./hello
-```
+#### `read`
+Reads space separated values from `stdin` and pushes it onto the stack.
 ```
 fn main() {
-	read // (100, 200)
+	read  // (1, 2, 3)
+	print // (1, 2, 3)
 }
+```
+```
+$ axiom -o program main.ax
+$ echo "1 2 3" | ./program
+1.000000 2.000000 3.000000
 ```
 
 #### `rot`
