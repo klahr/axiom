@@ -1,7 +1,7 @@
 <<C #include <stdlib.h> C>>
 
 fn exit(status) {
-	<<C
-		exit((int)status);
-	C>>
+<<C
+	exit((int)status);
+C>>
 }
