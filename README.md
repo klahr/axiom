@@ -198,7 +198,7 @@ fn main() {
 
 ### Keywords
 
-#### const
+#### `const`
 The `const` keyword is employed for declaring constants.
 ```
 const FOO = 2
@@ -208,13 +208,13 @@ fn main() {
 }
 ```
 
-#### fn
+#### `fn`
 Function declaration.
 ```
 fn main() {}
 ```
 
-#### je, jg, jge, jl, jle, jmp, jnz, jz
+#### `je, jg, jge, jl, jle, jmp, jnz, jz`
 Jump instructions. Comparison is performed on the top two elements of the stack.
 | Keyword | Description              |
 | ------- | ------------------------ |
@@ -242,7 +242,7 @@ ExitFail:
 }
 ```
 
-#### use
+#### `use`
 Use this to import a module.
 ```
 use std
@@ -255,7 +255,7 @@ fn main() {
 ### Language Functions
 The initial stack consists of the values (1, 2, 3, 4), with 4 being the top element. If applicable, the result after the operation of a keyword will be displayed.
 
-#### abs
+#### `abs`
 Absolute value of the topmost element.
 ```
 fn main() {
@@ -264,7 +264,7 @@ fn main() {
 }
 ```
 
-#### add
+#### `add`
 Sum the two elements currently at the top of the stack and store the result at the top.
 ```
 fn main() {
@@ -273,7 +273,7 @@ fn main() {
 }
 ```
 
-#### chs
+#### `chs`
 Change sign of the topmost element.
 ```
 fn main() {
@@ -282,7 +282,7 @@ fn main() {
 }
 ```
 
-#### clear
+#### `clear`
 Clears the stack
 ```
 fn main() {
@@ -291,7 +291,7 @@ fn main() {
 }
 ```
 
-#### dec
+#### `dec`
 Decrement the top value.
 ```
 fn main() {
@@ -300,7 +300,7 @@ fn main() {
 }
 ```
 
-#### depth (not yet supported)
+#### `depth (not yet supported)`
 Retrieves the depth of the stack.
 ```
 fn main() {
@@ -309,7 +309,7 @@ fn main() {
 }
 ```
 
-#### div
+#### `div`
 Divides the two elements currently at the top of the stack and stores the result at the top.
 ```
 fn main() {
@@ -318,7 +318,7 @@ fn main() {
 }
 ```
 
-#### dup
+#### `dup`
 Duplicates the topmost element of the stack.
 ```
 fn main() {
@@ -327,7 +327,7 @@ fn main() {
 }
 ```
 
-#### eval (not yet supported)
+#### `eval (not yet supported)`
 This is used to evaluate one-line expressions.
 ```
 fn main() {
@@ -335,7 +335,7 @@ fn main() {
 }
 ```
 
-#### inc
+#### `inc`
 Increment the top value.
 ```
 fn main() {
@@ -344,7 +344,7 @@ fn main() {
 }
 ```
 
-#### inv
+#### `inv`
 Inverse the top value.
 ```
 fn main() {
@@ -353,7 +353,7 @@ fn main() {
 }
 ```
 
-#### mul
+#### `mul`
 Multiplies the two elements currently at the top of the stack and stores the result at the top.
 ```
 fn main() {
@@ -362,7 +362,7 @@ fn main() {
 }
 ```
 
-#### pop
+#### `pop`
 Removes the element at the top of the stack.
 ```
 fn main() {
@@ -372,7 +372,7 @@ fn main() {
 }
 ```
 
-#### push
+#### `push`
 Appends one or more values to the stack.
 ```
 fn main() {
@@ -381,7 +381,7 @@ fn main() {
 }
 ```
 
-#### read (not yet supported)
+#### `read (not yet supported)`
 Read a value from standard input (`stdin`).
 ```
 $ echo "100 200" | ./hello
@@ -392,7 +392,7 @@ fn main() {
 }
 ```
 
-#### rot
+#### `rot`
 Rotates the three elements currently at the top of the stack.
 ```
 fn main() {
@@ -400,7 +400,7 @@ fn main() {
 	rot          // (1, 3, 4, 2)
 }
 ```
-#### rot2
+#### `rot2`
 Rotates the six elements currently at the top of the stack.
 ```
 fn main() {
@@ -409,7 +409,17 @@ fn main() {
 }
 ```
 
-#### sub
+#### `set_<stack>`
+Axiom supports four stacks. The default stack is `a`, but you can switch to `b`, `c`, or `d` using the `set_<stack>` keyword.
+```
+fn main() {
+	push 1 2 3 // a = (1, 2, 3)
+	set_b
+	push 4 5 6 // a = (1, 2, 3), b = (4, 5, 6)
+}
+```
+
+#### `sub`
 Subtracts the two elements currently at the top of the stack and stores the result at the top.
 ```
 fn main() {
@@ -418,7 +428,7 @@ fn main() {
 }
 ```
 
-#### swap
+#### `swap`
 Exchange the positions of the two elements currently at the top of the stack.
 ```
 fn main() {
@@ -427,7 +437,7 @@ fn main() {
 }
 ```
 
-#### print
+#### `print`
 Prints all stacks to `stdout`.
 ```
 fn main() {
@@ -439,7 +449,7 @@ fn main() {
 ### Standard Library
 Axiom includes a standard library containing useful functions and constants.
 
-#### fn std.ln
+#### `fn std.ln`
 The natural logarithm.
 ```
 use std
@@ -450,7 +460,7 @@ fn main() {
 }
 ```
 
-#### fn std.log10
+#### `fn std.log10`
 The base-10 logarithm.
 ```
 use std
@@ -461,7 +471,7 @@ fn main() {
 }
 ```
 
-#### fn std.pow
+#### `fn std.pow`
 Calculates the power of.
 ```
 use std
@@ -472,7 +482,7 @@ fn main() {
 }
 ```
 
-#### fn std.sq
+#### `fn std.sq`
 Square the topmost element.
 ```
 use std
@@ -483,7 +493,7 @@ fn main() {
 }
 ```
 
-#### fn std.sqrt
+#### `fn std.sqrt`
 Square root of the topmost element.
 ```
 use std
@@ -517,6 +527,24 @@ std.tan
 std.E
 std.PI
 std.TAU
+```
+
+### Inline C
+Axiom supports inline C code. This example demonstrates how to push a double value onto the default (`a`) stack using inline C, and then push the same values in Axiom to the `b` stack.
+```
+fn main() {
+<<C
+	double x = 1.0;
+	double y = 2.0;
+	double z = 3.0;
+	ax_push(3, x, y, z);
+C>>
+
+	set_b // Activate the b stack
+	push 1.0 2.0 3.0
+
+	print
+}
 ```
 
 ## Maintainers
