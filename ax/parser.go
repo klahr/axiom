@@ -59,8 +59,10 @@ type Jump struct {
 type Je Jump
 type Jg Jump
 type Jge Jump
+type Jgez Jump
 type Jl Jump
 type Jle Jump
+type Jlez Jump
 type Jne Jump
 type Jnz Jump
 type Jz Jump
@@ -303,6 +305,34 @@ func (p *Parser) parseJz() (Node, error) {
 		}
 	}
 	return Jz{
+		Label: t.Literal,
+	}, nil
+}
+
+func (p *Parser) parseJlez() (Node, error) {
+	p.current++
+	t := p.tokens[p.current]
+	if t.Type != IDENT {
+		return nil, ParseError{
+			Code:    1,
+			Message: fmt.Sprintf("expected IDENT, got %s", t.Type),
+		}
+	}
+	return Jlez{
+		Label: t.Literal,
+	}, nil
+}
+
+func (p *Parser) parseJgez() (Node, error) {
+	p.current++
+	t := p.tokens[p.current]
+	if t.Type != IDENT {
+		return nil, ParseError{
+			Code:    1,
+			Message: fmt.Sprintf("expected IDENT, got %s", t.Type),
+		}
+	}
+	return Jgez{
 		Label: t.Literal,
 	}, nil
 }

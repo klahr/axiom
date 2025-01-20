@@ -237,18 +237,20 @@ Function declaration.
 fn main() {}
 ```
 
-#### `je, jg, jge, jl, jle, jmp, jnz, jz`
+#### `je, jg, jge, jgez, jl, jle, jlez, jmp, jnz, jz`
 Jump instructions. Comparison is performed on the top two elements of the stack.
-| Keyword | Description              |
-| ------- | ------------------------ |
-| `je`    | Jump if equal            |
-| `jg`    | Jump if greater          |
-| `jge`   | Jump if greater or equal |
-| `jl`    | Jump if less             |
-| `jle`   | Jump if less or equal    |
-| `jmp`   | Jump                     |
-| `jnz`   | Jump if not zero         |
-| `jz`    | Jump if zero             |
+| Keyword | Description                      |
+| ------- | -------------------------------- |
+| `je`    | Jump if equal                    |
+| `jg`    | Jump if greater                  |
+| `jge`   | Jump if greater or equal         |
+| `jgez`  | Jump if greater or equal to zero |
+| `jl`    | Jump if less                     |
+| `jle`   | Jump if less or equal            |
+| `jlez`  | Jump if less or equal to zero    |
+| `jmp`   | Jump                             |
+| `jnz`   | Jump if not zero                 |
+| `jz`    | Jump if zero                     |
 ```
 use os
 

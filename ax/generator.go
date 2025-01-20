@@ -89,11 +89,17 @@ func GenerateCCode(program *Program) CompilerInstructions {
 		case Jge:
 			s := fmt.Sprintf("\tif (ax_stack[*ax_stack_ptr - 1] >= ax_stack[*ax_stack_ptr - 2]) goto %s;\n", n.Label)
 			sb.WriteString(s)
+		case Jgez:
+			s := fmt.Sprintf("\tif (ax_stack[*ax_stack_ptr - 1] >= 0.0) goto %s;\n", n.Label)
+			sb.WriteString(s)
 		case Jl:
 			s := fmt.Sprintf("\tif (ax_stack[*ax_stack_ptr - 1] < ax_stack[*ax_stack_ptr - 2]) goto %s;\n", n.Label)
 			sb.WriteString(s)
 		case Jle:
 			s := fmt.Sprintf("\tif (ax_stack[*ax_stack_ptr - 1] <= ax_stack[*ax_stack_ptr - 2]) goto %s;\n", n.Label)
+			sb.WriteString(s)
+		case Jlez:
+			s := fmt.Sprintf("\tif (ax_stack[*ax_stack_ptr - 1] <= 0.0) goto %s;\n", n.Label)
 			sb.WriteString(s)
 		case Jz:
 			s := fmt.Sprintf("\tif (ax_stack[*ax_stack_ptr - 1] == 0.0) goto %s;\n", n.Label)
