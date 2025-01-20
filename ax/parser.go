@@ -20,6 +20,9 @@ type IncludeDirective struct {
 	Path string
 }
 
+type Return struct {
+}
+
 type Parameter struct {
 	Type string
 	Name string
@@ -491,6 +494,9 @@ func (p *Parser) parseScope() ([]Node, error) {
 			} else {
 				nodes = append(nodes, n)
 			}
+			p.current++
+		case RETURN:
+			nodes = append(nodes, Return{})
 			p.current++
 		default:
 			nodes = append(nodes, fnCall)

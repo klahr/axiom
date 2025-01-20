@@ -101,6 +101,9 @@ func GenerateCCode(program *Program) CompilerInstructions {
 		case Jnz:
 			s := fmt.Sprintf("\tif (ax_stack[*ax_stack_ptr - 1] != 0.0) goto %s;\n", n.Label)
 			sb.WriteString(s)
+		case Return:
+			s := fmt.Sprintf("\treturn 0;\n")
+			sb.WriteString(s)
 		}
 	}
 

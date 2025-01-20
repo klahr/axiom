@@ -292,18 +292,19 @@ func (l *Lexer) NextToken() Token {
 
 func lookupIdent(ident string) TokenType {
 	keywords := map[string]TokenType{
-		"use":   USE,
-		"fn":    FN,
-		"const": CONST,
-		"je":    JE,
-		"jg":    JG,
-		"jge":   JGE,
-		"jl":    JL,
-		"jle":   JLE,
-		"jmp":   JMP,
-		"jne":   JNE,
-		"jnz":   JNZ,
-		"jz":    JZ,
+		"use":    USE,
+		"fn":     FN,
+		"const":  CONST,
+		"je":     JE,
+		"jg":     JG,
+		"jge":    JGE,
+		"jl":     JL,
+		"jle":    JLE,
+		"jmp":    JMP,
+		"jne":    JNE,
+		"jnz":    JNZ,
+		"jz":     JZ,
+		"return": RETURN,
 	}
 	if tokType, ok := keywords[ident]; ok {
 		return tokType

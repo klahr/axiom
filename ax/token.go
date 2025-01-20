@@ -33,6 +33,7 @@ const (
 	RPAREN         TokenType = ")"
 	STRING         TokenType = "STRING"
 	USE            TokenType = "USE"
+	RETURN         TokenType = "RETURN"
 )
 
 type Token struct {
