@@ -435,6 +435,17 @@ $ echo "1 2 3" | ./program
 1.000000 2.000000 3.000000
 ```
 
+#### `return`
+Return from a function.
+```
+fn main() {
+	push 1 2 3 // (1, 2, 3)
+	return     // (1, 2, 3)
+	print      // Unreachable code!
+}
+```
+}
+
 #### `rot`
 Rotates the three elements currently at the top of the stack.
 ```
