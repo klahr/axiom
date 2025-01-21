@@ -81,22 +81,22 @@ func GenerateCCode(program *Program) CompilerInstructions {
 			s := fmt.Sprintf("\tgoto %s;\n", n.Label)
 			sb.WriteString(s)
 		case Je:
-			s := fmt.Sprintf("\tif (ax_stack[*ax_stack_ptr - 1] == ax_stack[*ax_stack_ptr - 2]) goto %s;\n", n.Label)
+			s := fmt.Sprintf("\tif (ax_stack[*ax_stack_ptr - 2] == ax_stack[*ax_stack_ptr - 1]) goto %s;\n", n.Label)
 			sb.WriteString(s)
 		case Jg:
-			s := fmt.Sprintf("\tif (ax_stack[*ax_stack_ptr - 1] > ax_stack[*ax_stack_ptr - 2]) goto %s;\n", n.Label)
+			s := fmt.Sprintf("\tif (ax_stack[*ax_stack_ptr - 2] > ax_stack[*ax_stack_ptr - 1]) goto %s;\n", n.Label)
 			sb.WriteString(s)
 		case Jge:
-			s := fmt.Sprintf("\tif (ax_stack[*ax_stack_ptr - 1] >= ax_stack[*ax_stack_ptr - 2]) goto %s;\n", n.Label)
+			s := fmt.Sprintf("\tif (ax_stack[*ax_stack_ptr - 2] >= ax_stack[*ax_stack_ptr - 1]) goto %s;\n", n.Label)
 			sb.WriteString(s)
 		case Jgez:
 			s := fmt.Sprintf("\tif (ax_stack[*ax_stack_ptr - 1] >= 0.0) goto %s;\n", n.Label)
 			sb.WriteString(s)
 		case Jl:
-			s := fmt.Sprintf("\tif (ax_stack[*ax_stack_ptr - 1] < ax_stack[*ax_stack_ptr - 2]) goto %s;\n", n.Label)
+			s := fmt.Sprintf("\tif (ax_stack[*ax_stack_ptr - 2] < ax_stack[*ax_stack_ptr - 1]) goto %s;\n", n.Label)
 			sb.WriteString(s)
 		case Jle:
-			s := fmt.Sprintf("\tif (ax_stack[*ax_stack_ptr - 1] <= ax_stack[*ax_stack_ptr - 2]) goto %s;\n", n.Label)
+			s := fmt.Sprintf("\tif (ax_stack[*ax_stack_ptr - 2] <= ax_stack[*ax_stack_ptr - 1]) goto %s;\n", n.Label)
 			sb.WriteString(s)
 		case Jlez:
 			s := fmt.Sprintf("\tif (ax_stack[*ax_stack_ptr - 1] <= 0.0) goto %s;\n", n.Label)
@@ -108,7 +108,7 @@ func GenerateCCode(program *Program) CompilerInstructions {
 			s := fmt.Sprintf("\tif (ax_stack[*ax_stack_ptr - 1] != 0.0) goto %s;\n", n.Label)
 			sb.WriteString(s)
 		case Return:
-			s := fmt.Sprintf("\treturn 0;\n")
+			s := fmt.Sprintf("\treturn;\n")
 			sb.WriteString(s)
 		}
 	}
