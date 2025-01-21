@@ -555,7 +555,6 @@ fn main() {
 }
 ```
 
-
 #### More functions
 ```
 acos
@@ -578,6 +577,31 @@ tan
 std.E
 std.PI
 std.TAU
+```
+
+### Math library
+
+### `math.degrees`
+Converts radians to degrees.
+```
+use math
+use std
+
+fn main() {
+    push std.PI  // (3.14)
+    math.degrees // (180)
+}
+```
+
+#### `math.radians`
+Converts degrees to radians.
+```
+use math
+
+fn main() {
+	push 180     // (180)
+	math.radians // (3.14)
+}
 ```
 
 ### Inline C
