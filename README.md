@@ -41,7 +41,7 @@ Axiom employs a singular data type — 64-bit float. Additionally, it features f
 ## Install
 The project is written i Go, so you need to have Go installed on your machine. You can download it [here](https://golang.org/dl/) or install it using your package manager.
 ```bash
-$ git clone https://git.sr.ht/~klahr/axiom
+$ git clone https://github.com/klahr/axiom
 $ cd axiom
 $ make
 $ sudo make install
@@ -623,7 +623,7 @@ C>>
 ```
 
 ## Maintainers
-[~klahr](https://sr.ht/~klahr)
+[~klahr](https://github.com/klahr)
 
 ## Contributing
 We enthusiastically encourage and welcome contributions.
